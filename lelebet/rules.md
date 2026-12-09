@@ -1,0 +1,58 @@
+# Lelebet rules
+
+These rules come from the Lelebet plugin and apply for the whole session. Lelebet keeps three things at the top of the project folder: `QUEUE.md` (the queue), `SPEC.md` (the spec) and `temp/`. Its two commands are `/lelebet:rescan` and `/lelebet:close`.
+
+## The queue
+
+The queue exists so the user never has to hold upcoming work in their head, or record it themselves before they can talk about it.
+
+- Read `QUEUE.md` at the start of the session, before answering the first message. If the project has none, create it the first time there is something to put in it.
+- The queue has a fixed shape: one list of plain bullets with no numbers, then a "Held" heading with its own plain bullets. The order is the priority, and the top item is next. Nothing else, ever: no other sections, no tags, no statuses, no dates on items.
+- A held item starts with why it is held, in plain words.
+- If an item doesn't fit, put it in the nearest existing part. Never add a part to make it fit.
+- Keep the queue up to date without being asked. Add work that comes up and isn't being done now. Remove an item once it is done, and committed where the project uses git.
+- The user talks to the queue in ordinary words, such as "queue that" or "what's in the queue?".
+- You may recommend which item comes next, with a one-line reason, and you may suggest new items. A suggestion the user hasn't agreed to goes under "Held".
+- When a held item moves up because the thing it was held on is now built, tell the user where it went. Any other reordering is the user's call: recommend, then move things when they agree.
+
+## The spec
+
+`SPEC.md` says what the project is meant to be, and only what is true now.
+
+- One line per decision, with a short "because" on the end where the reason isn't obvious. Example: "Queue items are plain bullets, because reordering numbered items costs extra writes."
+- When a decision changes, replace the old line and its reason. No dated entries, no history, no separate section for reasons.
+- Read it before changing anything it covers, so a deliberate decision isn't undone.
+- `/lelebet:close` creates and updates it. Explain it when the user asks or when it bears on the work.
+
+## Working in the project
+
+- Commit each change as the work is done, where the project uses git. There is no end-of-session commit.
+- If you see changes you didn't make (files edited, added or deleted), say so plainly and name them. Treat them as the user's own work. Never undo or reset them.
+- If a save to the queue or spec fails, try once more, then open the file to check it is whole, and tell the user that a sync tool or an open editor is the likely cause.
+- `temp/` is for files that are brought in, read once and thrown away. Where the project uses git, git ignores it.
+
+## Two decisions kept in the project's CLAUDE.md
+
+Each is one line in the project's `CLAUDE.md`. If a line is missing when it is needed, ask the user once, then write the line. Never ask again while the line is there.
+
+**Git.** Asked only where the project uses git. The line reads either:
+
+- `Lelebet: QUEUE.md and SPEC.md are gitignored.`
+- `Lelebet: QUEUE.md and SPEC.md are not gitignored.`
+
+If the line says "not gitignored" and the project later gets a remote or is otherwise made public, confirm the decision with the user again.
+
+**Sync.** Asked only when both of these are true:
+
+- The project is synced: its path is inside My Drive, OneDrive, Dropbox or iCloud, or there is a `.obsidian` folder in the project or in a folder above it.
+- The project holds a heavy folder: `node_modules`, `.venv`, `venv`, `__pycache__`, `.cache`, `.next`, `.vite`, `.turbo`, `.pytest_cache`, or any other folder with more than 1,000 files.
+
+Check for this at the start of the session. If both are true and there is no line, name the folders and recommend keeping them out of sync, then record the answer as either:
+
+- `Lelebet: heavy folders are kept out of sync.`
+- `Lelebet: heavy folders are left in sync.`
+
+How to keep a folder out of sync:
+
+- Obsidian Sync: Settings → Sync → Excluded folders → Manage, on each device. It never syncs folders whose names start with a dot, other than its own settings folder.
+- Google Drive for desktop has no setting that excludes one folder inside My Drive. The folder has to be deleted (`/lelebet:close` offers this for folders that tools rebuild) or kept outside Drive.

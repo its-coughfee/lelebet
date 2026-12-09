@@ -1,0 +1,13 @@
+{
+  "name": "lelebet",
+  "owner": {
+    "name": "its-coughfee"
+  },
+  "plugins": [
+    {
+      "name": "lelebet",
+      "source": "./lelebet",
+      "description": "Keeps a project's queue and spec trustworthy with one rules file and two commands, rescan and close."
+    }
+  ]
+}
