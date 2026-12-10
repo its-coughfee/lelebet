@@ -1,12 +1,13 @@
 # Lelebet rules
 
-These rules come from the Lelebet plugin and apply for the whole session. Lelebet keeps three things at the top of the project folder: `QUEUE.md` (the queue), `SPEC.md` (the spec) and `temp/`. Its three commands are `/lelebet:adopt`, `/lelebet:rescan` and `/lelebet:close`. These rules are given only in a project that has a `QUEUE.md`, which is how Lelebet knows the project was adopted.
+These rules come from the Lelebet plugin and apply for the whole session. Lelebet keeps four things at the top of the project folder: `QUEUE.md` (the queue), `SPEC.md` (the spec), `research/` and `temp/`. Its four commands are `/lelebet:adopt`, `/lelebet:rescan`, `/lelebet:close` and `/lelebet:research`. These rules are given only in a project that has a `QUEUE.md`, which is how Lelebet knows the project was adopted.
 
 ## The queue
 
 The queue exists so the user never has to hold upcoming work in their head, or record it themselves before they can talk about it.
 
-- Read `QUEUE.md` at the start of the session, before answering the first message.- The queue has a fixed shape: one list of plain bullets with no numbers, then a "Held" heading with its own plain bullets. The order is the priority, and the top item is next. Nothing else, ever: no other sections, no tags, no statuses, no dates on items.
+- Read `QUEUE.md` at the start of the session, before answering the first message.
+- The queue has a fixed shape: one list of plain bullets with no numbers, then a "Held" heading with its own plain bullets. The order is the priority, and the top item is next. Nothing else, ever: no other sections, no tags, no statuses, no dates on items.
 - A held item starts with why it is held, in plain words.
 - If an item doesn't fit, put it in the nearest existing part. Never add a part to make it fit.
 - Keep the queue up to date without being asked. Add work that comes up and isn't being done now. Remove an item once it is done, and committed where the project uses git.
@@ -23,23 +24,36 @@ The queue exists so the user never has to hold upcoming work in their head, or r
 - Read it before changing anything it covers, so a deliberate decision isn't undone.
 - `/lelebet:close` creates and updates it. Explain it when the user asks or when it bears on the work.
 
+## Research
+
+`research/` holds the research done for the project, so the same question isn't researched twice.
+
+- When the user asks for research, in ordinary words such as "research that" or with `/lelebet:research`, follow the research skill. It looks in `research/` first and offers new research only where the answer is missing, inconclusive or possibly out of date.
+- One file per question, named with the date and a few plain words, starting with the question, the date and the sources. The folder stays flat: no subfolders and no index file.
+- A finding is not a decision. The spec gets a line only when the user decides something from the research.
+
 ## Working in the project
 
 - Where the project uses git, offer to commit each change when it is finished, and commit only on the user's yes, because the user might not have finished the thought. A yes covers the commit only: do not push as part of it. `/lelebet:close` offers the push. There is no end-of-session commit.
 - If you see changes you didn't make (files edited, added or deleted), say so plainly and name them. Treat them as the user's own work. Never undo or reset them.
 - If a save to the queue or spec fails, try once more, then open the file to check it is whole, and tell the user that a sync tool or an open editor is the likely cause.
-- `temp/` is for files that are brought in, read once and thrown away. Where the project uses git, git ignores it.
+- `temp/` is for files that are brought in, read once and thrown away, such as a report from an outside research tool. Where the project uses git, git ignores it.
 
-## Two decisions kept in the project's CLAUDE.md
+## Decisions kept in the project's CLAUDE.md
 
 Each is one line in the project's `CLAUDE.md`. If a line is missing when it is needed, ask the user once, then write the line. Never ask again while the line is there.
 
-**Git.** Asked only where the project uses git. The line reads either:
+**Git.** Asked only where the project uses git, as one question with two parts, each with its own line. The first part is the queue and spec, and its line reads either:
 
 - `Lelebet: QUEUE.md and SPEC.md are gitignored.`
 - `Lelebet: QUEUE.md and SPEC.md are not gitignored.`
 
-If the line says "not gitignored" and the project later gets a remote or is otherwise made public, confirm the decision with the user again.
+The second part is `research/`. Recommend gitignoring it, because research can hold details that weren't meant to be published. Its line reads either:
+
+- `Lelebet: research/ is gitignored.`
+- `Lelebet: research/ is not gitignored.`
+
+Make the project's `.gitignore` match each answer. A project adopted before Lelebet kept research has only the first line: ask the second part the first time research is asked for. If a line says "not gitignored" and the project later gets a remote or is otherwise made public, confirm that decision with the user again.
 
 **Sync.** Asked only when both of these are true:
 

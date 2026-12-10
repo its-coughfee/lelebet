@@ -1,12 +1,12 @@
 # Lelebet
 
-This folder is where the Lelebet plugin is developed. Lelebet is a Claude Code plugin (Solomon Islands Pijin for "a little bit") that keeps a project's queue and spec trustworthy with one rules file and three commands: adopt, rescan and close.
+This folder is where the Lelebet plugin is developed. Lelebet is a Claude Code plugin (Solomon Islands Pijin for "a little bit") that keeps a project's queue and spec trustworthy with one rules file and four commands: adopt, rescan, close and research.
 
 The queue (`QUEUE.md`) and spec (`SPEC.md`) are kept by the Lelebet plugin itself, which gives its rules at the start of each session. Read `SPEC.md` before changing the plugin.
 
 ## Where things are
 
-- `lelebet/` is the plugin: `rules.md`, `hooks/hooks.json`, `skills/adopt/SKILL.md`, `skills/rescan/SKILL.md`, `skills/close/SKILL.md` and `.claude-plugin/plugin.json`.
+- `lelebet/` is the plugin: `rules.md`, `hooks/hooks.json`, `skills/adopt/SKILL.md`, `skills/rescan/SKILL.md`, `skills/close/SKILL.md`, `skills/research/SKILL.md` and `.claude-plugin/plugin.json`.
 - `.claude-plugin/marketplace.json` lists the plugin so it can be installed from this folder.
 - Claude Code finds the plugin through the "lelebet" entry in `~\.claude\settings.json`, which holds this folder's path. If this folder moves or is renamed, that entry must change.
 - Lelebet is switched on for every project on this machine, with `"lelebet@lelebet": true` under `enabledPlugins` in `~\.claude\settings.json`. Its rules load only in a project that has a `QUEUE.md`, which `/lelebet:adopt` creates.
