@@ -43,15 +43,15 @@ If the line says "not gitignored" and the project later gets a remote or is othe
 
 **Sync.** Asked only when both of these are true:
 
-- The project is synced: its path is inside My Drive, OneDrive, Dropbox or iCloud, or there is a `.obsidian` folder in the project or in a folder above it.
+- The project is synced: its path is inside My Drive, OneDrive, Dropbox or iCloud, or there is a `.obsidian` folder in the project or in a folder above it. Check for every one of these, because a project can be synced by more than one tool at once.
 - The project holds a heavy folder: `node_modules`, `.venv`, `venv`, `__pycache__`, `.cache`, `.next`, `.vite`, `.turbo`, `.pytest_cache`, or any other folder with more than 1,000 files.
 
-Check for this at the start of the session. If both are true and there is no line, name the folders and recommend keeping them out of sync, then record the answer as either:
+Check for this at the start of the session. If both are true and there is no line, name the folders and every sync tool found, and recommend keeping them out of sync, then record the answer as either:
 
 - `Lelebet: heavy folders are kept out of sync.`
 - `Lelebet: heavy folders are left in sync.`
 
-How to keep a folder out of sync:
+How to keep a folder out of sync, for each sync tool found:
 
 - Obsidian Sync: Settings → Sync → Excluded folders → Manage, on each device. It never syncs folders whose names start with a dot, other than its own settings folder.
 - Google Drive for desktop has no setting that excludes one folder inside My Drive. The folder has to be deleted (`/lelebet:close` offers this for folders that tools rebuild) or kept outside Drive.
