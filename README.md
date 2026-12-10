@@ -24,7 +24,7 @@ There are three parts.
 
 - **The rules.** A short rules file is handed to Claude at the start of every session. Claude reads the queue before answering, keeps it up to date without being asked, and reads the spec before changing anything it covers. You talk to the queue in ordinary words, such as "queue that" or "what's in the queue?".
 - **`/lelebet:rescan`.** Claude goes back through the conversation and checks it against the queue: work that came up and wasn't written down, finished items still listed, and held items that are no longer held. It then opens the queue again to confirm each change was really saved.
-- **`/lelebet:close`.** Run at the end of a session. It rescans, updates the spec and the project's `CLAUDE.md`, tidies the queue, and offers to clear `temp/`. In a synced folder it also offers to delete heavy folders that tools rebuild, such as `node_modules`.
+- **`/lelebet:close`.** Run at the end of a session. It rescans, updates the spec and the project's `CLAUDE.md`, tidies the queue, offers to clear `temp/`, and offers to push your commits. In a synced folder it also offers to delete heavy folders that tools rebuild, such as `node_modules`.
 
 Neither command ever tells you that nothing was missed. Claude can't know what has dropped out of its view, so it says so.
 
@@ -32,7 +32,7 @@ Neither command ever tells you that nothing was missed. Claude can't know what h
 
 - Run `/lelebet:rescan` before `/compact`, because compacting is when earlier conversation drops out of view.
 - Run `/lelebet:close` at the end of each session.
-- Let Claude commit a change before you start discussing the next one. Close doesn't commit, so each change is committed as it is done.
+- Let Claude commit a change before you start discussing the next one. Claude offers when a change is finished and commits on your yes. Close doesn't commit, so each change is committed on its own.
 
 ## Install
 

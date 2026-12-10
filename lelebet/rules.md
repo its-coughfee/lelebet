@@ -26,7 +26,7 @@ The queue exists so the user never has to hold upcoming work in their head, or r
 
 ## Working in the project
 
-- Commit each change as the work is done, where the project uses git. There is no end-of-session commit.
+- Where the project uses git, offer to commit each change when it is finished, and commit only on the user's yes, because the user might not have finished the thought. A yes covers the commit only: do not push as part of it. `/lelebet:close` offers the push. There is no end-of-session commit.
 - If you see changes you didn't make (files edited, added or deleted), say so plainly and name them. Treat them as the user's own work. Never undo or reset them.
 - If a save to the queue or spec fails, try once more, then open the file to check it is whole, and tell the user that a sync tool or an open editor is the likely cause.
 - `temp/` is for files that are brought in, read once and thrown away. Where the project uses git, git ignores it.

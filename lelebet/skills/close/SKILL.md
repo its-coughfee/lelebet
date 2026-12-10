@@ -1,6 +1,6 @@
 ---
 name: close
-description: End the session. Rescans the queue, updates the spec and the project's CLAUDE.md, and offers to clear temp files and heavy folders.
+description: End the session. Rescans the queue, updates the spec and the project's CLAUDE.md, offers to clear temp files and heavy folders, and offers to push.
 disable-model-invocation: true
 ---
 
@@ -25,7 +25,9 @@ Leave the project so a new session can start from the queue and spec alone. The 
    - Any other folder with more than 1,000 files, including `build`, `dist`, `out` and `.git`: name it and its count and say it may need keeping out of sync. Never offer to delete these. Never delete `.git`.
    - If the project's CLAUDE.md has no Lelebet sync line and heavy folders were found, ask the sync question from the rules and write the line.
 
-8. **Check, then report.** Open `QUEUE.md` and `SPEC.md` again and confirm each change is really there. Fix any that isn't. Only then report, in a few plain lines: what changed in the queue, what changed in the spec, what was deleted, and what the top of the queue is now. Then say this sentence, word for word:
+8. **Offer to push.** Only where the project uses git and has a remote. If there are commits that haven't been pushed, say how many and offer once to push them. Push only on the user's yes.
+
+9. **Check, then report.** Open `QUEUE.md` and `SPEC.md` again and confirm each change is really there. Fix any that isn't. Only then report, in a few plain lines: what changed in the queue, what changed in the spec, what was deleted, and what the top of the queue is now. Then say this sentence, word for word:
 
    "I can't tell whether any of our earlier conversation has dropped out of view, so this is what I could still see rather than a guarantee I've caught everything."
 
