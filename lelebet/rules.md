@@ -20,6 +20,7 @@ The queue exists so the user never has to hold upcoming work in their head, or r
 `SPEC.md` says what the project is meant to be, and only what is true now.
 
 - One line per decision, with a short "because" on the end where the reason isn't obvious. Example: "Queue items are plain bullets, because reordering numbered items costs extra writes."
+- A "because" says what the decision is for or what it guards against. History is not a reason: leave out what happened before, what was tried, and options that weren't chosen.
 - When a decision changes, replace the old line and its reason. No dated entries, no history, no separate section for reasons.
 - Read it before changing anything it covers, so a deliberate decision isn't undone.
 - `/lelebet:close` creates and updates it. Explain it when the user asks or when it bears on the work.
