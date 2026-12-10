@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/rules.md\""
+            "command": "if [ -f \"${CLAUDE_PROJECT_DIR:-.}/QUEUE.md\" ]; then cat \"${CLAUDE_PLUGIN_ROOT}/rules.md\"; fi"
           }
         ]
       }

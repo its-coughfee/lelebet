@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 Leave the project so a new session can start from the queue and spec alone. The Lelebet rules given at the start of the session still apply. Do the steps in order. Close does not commit and does not write a log.
 
+If the project has no `QUEUE.md`, it hasn't been set up for Lelebet. Say so, point the user to `/lelebet:adopt`, and stop.
+
 1. **Rescan the queue.** Go back through the whole conversation you can still see. Look for work that came up, isn't being done now, and isn't in `QUEUE.md`; items that are done (and committed, where the project uses git) but still listed; and held items whose reason for being held no longer applies. Make those changes inside the queue's fixed shape.
 
 2. **Look at what changed in the session.** Use the conversation and, where the project uses git, the commits and uncommitted changes. If there are changes you didn't make, name them and treat them as the user's own. If work is uncommitted, say so in one line; do not commit it yourself as part of close.

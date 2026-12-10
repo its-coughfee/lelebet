@@ -9,7 +9,7 @@ The queue (`QUEUE.md`) and spec (`SPEC.md`) are kept by the Lelebet plugin itsel
 - `lelebet/` is the plugin: `rules.md`, `hooks/hooks.json`, `skills/adopt/SKILL.md`, `skills/rescan/SKILL.md`, `skills/close/SKILL.md` and `.claude-plugin/plugin.json`.
 - `.claude-plugin/marketplace.json` lists the plugin so it can be installed from this folder.
 - Claude Code finds the plugin through the "lelebet" entry in `~\.claude\settings.json`, which holds this folder's path. If this folder moves or is renamed, that entry must change.
-- A project switches Lelebet on with `"lelebet@lelebet": true` under `enabledPlugins` in its `.claude/settings.local.json`. It is on here, in Legible Sans (`Casual Projects\Roboto Legible`) and in Legible Serif (`Casual Projects\legible serif`).
+- Lelebet is switched on for every project on this machine, with `"lelebet@lelebet": true` under `enabledPlugins` in `~\.claude\settings.json`. Its rules load only in a project that has a `QUEUE.md`, which `/lelebet:adopt` creates.
 
 ## How to work here
 

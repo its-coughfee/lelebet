@@ -1,13 +1,12 @@
 # Lelebet rules
 
-These rules come from the Lelebet plugin and apply for the whole session. Lelebet keeps three things at the top of the project folder: `QUEUE.md` (the queue), `SPEC.md` (the spec) and `temp/`. Its three commands are `/lelebet:adopt`, `/lelebet:rescan` and `/lelebet:close`.
+These rules come from the Lelebet plugin and apply for the whole session. Lelebet keeps three things at the top of the project folder: `QUEUE.md` (the queue), `SPEC.md` (the spec) and `temp/`. Its three commands are `/lelebet:adopt`, `/lelebet:rescan` and `/lelebet:close`. These rules are given only in a project that has a `QUEUE.md`, which is how Lelebet knows the project was adopted.
 
 ## The queue
 
 The queue exists so the user never has to hold upcoming work in their head, or record it themselves before they can talk about it.
 
-- Read `QUEUE.md` at the start of the session, before answering the first message. If the project has none, create it the first time there is something to put in it.
-- The queue has a fixed shape: one list of plain bullets with no numbers, then a "Held" heading with its own plain bullets. The order is the priority, and the top item is next. Nothing else, ever: no other sections, no tags, no statuses, no dates on items.
+- Read `QUEUE.md` at the start of the session, before answering the first message.- The queue has a fixed shape: one list of plain bullets with no numbers, then a "Held" heading with its own plain bullets. The order is the priority, and the top item is next. Nothing else, ever: no other sections, no tags, no statuses, no dates on items.
 - A held item starts with why it is held, in plain words.
 - If an item doesn't fit, put it in the nearest existing part. Never add a part to make it fit.
 - Keep the queue up to date without being asked. Add work that comes up and isn't being done now. Remove an item once it is done, and committed where the project uses git.
