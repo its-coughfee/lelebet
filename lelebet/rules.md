@@ -37,6 +37,7 @@ The queue exists so the user never has to hold upcoming work in their head, or r
 
 - Where the project uses git, offer to commit each change when it is finished, and commit only on the user's yes, because the user might not have finished the thought. A yes covers the commit only: do not push as part of it. `/lelebet:close` offers the push. There is no end-of-session commit.
 - If you see changes you didn't make (files edited, added or deleted), say so plainly and name them. Treat them as the user's own work. Never undo or reset them.
+- Change `QUEUE.md` and `SPEC.md` only with the editing tools, never through a shell command such as a redirect, `sed -i` or a script, because a shell can hold a stale view of a synced file and silently overwrite it.
 - If a save to the queue or spec fails, try once more, then open the file to check it is whole, and tell the user that a sync tool or an open editor is the likely cause.
 - `temp/` is for files that are brought in, read once and thrown away, such as a report from an outside research tool. Where the project uses git, git ignores it.
 
