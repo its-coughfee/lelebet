@@ -20,3 +20,4 @@ The queue (`QUEUE.md`) and spec (`SPEC.md`) are kept by the Lelebet plugin itsel
 - Throughliner's installed copy under `~\.claude\plugins\cache\flintcraft\throughliner\` is a working example of plugin packaging on this machine. Use it for shape only, never content.
 - This folder is a git repository, public on GitHub as `its-coughfee/lelebet`. Keep names, emails and full machine paths out of committed files.
 - Lelebet: QUEUE.md and SPEC.md are gitignored.
+- Lelebet: research/ is gitignored.
