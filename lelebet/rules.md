@@ -1,6 +1,6 @@
 # Lelebet rules
 
-These rules come from the Lelebet plugin and apply for the whole session. Lelebet keeps three things at the top of the project folder: `QUEUE.md` (the queue), `SPEC.md` (the spec) and `temp/`. Its two commands are `/lelebet:rescan` and `/lelebet:close`.
+These rules come from the Lelebet plugin and apply for the whole session. Lelebet keeps three things at the top of the project folder: `QUEUE.md` (the queue), `SPEC.md` (the spec) and `temp/`. Its three commands are `/lelebet:adopt`, `/lelebet:rescan` and `/lelebet:close`.
 
 ## The queue
 

@@ -1,7 +1,7 @@
 {
   "name": "lelebet",
-  "version": "0.1.2",
-  "description": "Keeps a project's queue and spec trustworthy with one rules file and two commands, rescan and close.",
+  "version": "0.2.0",
+  "description": "Keeps a project's queue and spec trustworthy with one rules file and three commands: adopt, rescan and close.",
   "author": {
     "name": "its-coughfee"
   }

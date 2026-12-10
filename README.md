@@ -20,13 +20,14 @@ Left alone, Claude keeps adding to a to-do file: new sections, statuses, tags, d
 
 ## How it works
 
-There are three parts.
+There are four parts.
 
 - **The rules.** A short rules file is handed to Claude at the start of every session. Claude reads the queue before answering, keeps it up to date without being asked, and reads the spec before changing anything it covers. You talk to the queue in ordinary words, such as "queue that" or "what's in the queue?".
+- **`/lelebet:adopt`.** Run once to set a project up, whether it is full or empty. Claude hunts for anything that already does the job of the queue, the spec or the temp folder, such as a to-do file or a design document, and offers to convert it. Where it finds nothing, it puts an empty one in place. When it is done it offers to talk through the project itself.
 - **`/lelebet:rescan`.** Claude goes back through the conversation and checks it against the queue: work that came up and wasn't written down, finished items still listed, and held items that are no longer held. It then opens the queue again to confirm each change was really saved.
 - **`/lelebet:close`.** Run at the end of a session. It rescans, updates the spec and the project's `CLAUDE.md`, tidies the queue, offers to clear `temp/`, and offers to push your commits. In a synced folder it also offers to delete heavy folders that tools rebuild, such as `node_modules`.
 
-Neither command ever tells you that nothing was missed. Claude can't know what has dropped out of its view, so it says so.
+Rescan and close never tell you that nothing was missed. Claude can't know what has dropped out of its view, so it says so.
 
 ## Habits that make it work
 
