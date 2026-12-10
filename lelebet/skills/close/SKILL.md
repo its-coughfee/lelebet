@@ -10,7 +10,7 @@ Leave the project so a new session can start from the queue and spec alone. The 
 
 If the project has no `QUEUE.md`, it hasn't been set up for Lelebet. Say so, point the user to `/lelebet:adopt`, and stop.
 
-1. **Rescan the queue.** Go back through the whole conversation you can still see. Look for work that came up, isn't being done now, and isn't in `QUEUE.md`; items that are done (and committed, where the project uses git) but still listed; and held items whose reason for being held no longer applies. Make those changes inside the queue's fixed shape.
+1. **Rescan the queue.** Go back through the whole conversation you can still see. Look for work that came up, isn't being done now, and isn't in `QUEUE.md`; items that are done (and committed, where the project uses git) but still listed; held items whose reason for being held no longer applies; and items above "Held" whose own words say they are waiting on something or shouldn't be done yet, which move to "Held", starting with why. Make those changes inside the queue's fixed shape.
 
 2. **Look at what changed in the session.** Use the conversation and, where the project uses git, the commits and uncommitted changes. If there are changes you didn't make, name them and treat them as the user's own. If work is uncommitted, say so in one line; do not commit it yourself as part of close.
 

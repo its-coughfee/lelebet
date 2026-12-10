@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "if [ -f \"${CLAUDE_PROJECT_DIR:-.}/QUEUE.md\" ]; then cat \"${CLAUDE_PLUGIN_ROOT}/rules.md\"; fi"
+            "command": "if [ -f \"${CLAUDE_PROJECT_DIR:-.}/QUEUE.md\" ]; then cat \"${CLAUDE_PLUGIN_ROOT}/skill-nonspecific-rules.md\"; fi"
           }
         ]
       }

@@ -29,9 +29,7 @@ The queue exists so the user never has to hold upcoming work in their head, or r
 
 `research/` holds the research done for the project, so the same question isn't researched twice.
 
-- When the user asks for research, in ordinary words such as "research that" or with `/lelebet:research`, follow the research skill. It looks in `research/` first and offers new research only where the answer is missing, inconclusive or possibly out of date.
-- One file per question, named with the date and a few plain words, starting with the question, the date and the sources. The folder stays flat: no subfolders and no index file.
-- A finding is not a decision. The spec gets a line only when the user decides something from the research.
+- When the user asks for research, in ordinary words such as "research that" or with `/lelebet:research`, follow the research skill.
 
 ## Working in the project
 
@@ -55,7 +53,7 @@ The second part is `research/`. Recommend gitignoring it, because research can h
 - `Lelebet: research/ is gitignored.`
 - `Lelebet: research/ is not gitignored.`
 
-Make the project's `.gitignore` match each answer. A project adopted before Lelebet kept research has only the first line: ask the second part the first time research is asked for. If a line says "not gitignored" and the project later gets a remote or is otherwise made public, confirm that decision with the user again.
+Make the project's `.gitignore` match each answer. If a line says "not gitignored" and the project later gets a remote or is otherwise made public, confirm that decision with the user again.
 
 **Sync.** Asked only when both of these are true:
 

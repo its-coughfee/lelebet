@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Set this project up with Lelebet's four pieces: `QUEUE.md`, `SPEC.md`, `research/` and `temp/`, all at the top of the project folder. Do the steps in order.
 
-Before anything else, read the plugin's rules at `${CLAUDE_PLUGIN_ROOT}/rules.md` (the `rules.md` two folders above this file). A project that hasn't been adopted isn't given them at the start of the session, so this is where you learn the queue's fixed shape and the rest. Follow them from here to the end of the session. Convert, move or delete nothing without the user's yes.
+Before anything else, read the plugin's rules at `${CLAUDE_PLUGIN_ROOT}/skill-nonspecific-rules.md` (the `skill-nonspecific-rules.md` two folders above this file). A project that hasn't been adopted isn't given them at the start of the session, so this is where you learn the queue's fixed shape and the rest. Follow them from here to the end of the session. Convert, move or delete nothing without the user's yes.
 
 1. **Look at what is already here.** For each piece, check whether it exists, and if not, hunt for something that does the same job:
    - The queue: a to-do, tasks, backlog, roadmap or "next steps" file, or a section like that inside `CLAUDE.md`, the README or a notes file. A `QUEUE.md` that exists but doesn't have the fixed shape counts as something to convert.
