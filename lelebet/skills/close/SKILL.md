@@ -18,7 +18,7 @@ If the project has no `QUEUE.md`, it hasn't been set up for Lelebet. Say so, poi
 
 4. **Update the project's CLAUDE.md** where a fact about how to work in the project has changed. Change only that fact.
 
-5. **Make the final queue moves.** Put the queue in the state a new session should find it. Fix any item that points at a file that has since been renamed or moved.
+5. **Make the final queue moves.** Put the queue in the state a new session should find it. Fix any item that points at a file that has since been renamed or moved. Then list what is in `queue-attachments/`. For each file that no queue item points to, name it and ask whether it needs a queue item or can be deleted. Delete only on the user's yes.
 
 6. **Offer to clear `temp/`.** If `temp/` holds anything, list each file with its date and offer once to clear it. Delete only on the user's yes. If the user edited a file in there, say so by name and delete it only if they say yes to that file.
 

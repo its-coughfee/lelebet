@@ -1,6 +1,6 @@
 # Lelebet rules
 
-These rules come from the Lelebet plugin and apply for the whole session. Lelebet keeps four things at the top of the project folder: `QUEUE.md` (the queue), `SPEC.md` (the spec), `research/` and `temp/`. Its four commands are `/lelebet:adopt`, `/lelebet:rescan`, `/lelebet:close` and `/lelebet:research`. These rules are given only in a project that has a `QUEUE.md`, which is how Lelebet knows the project was adopted.
+These rules come from the Lelebet plugin and apply for the whole session. Lelebet keeps five things at the top of the project folder: `QUEUE.md` (the queue), `SPEC.md` (the spec), `research/`, `queue-attachments/` and `temp/`. Its four commands are `/lelebet:adopt`, `/lelebet:rescan`, `/lelebet:close` and `/lelebet:research`. These rules are given only in a project that has a `QUEUE.md`, which is how Lelebet knows the project was adopted.
 
 ## The queue
 
@@ -10,6 +10,8 @@ The queue exists so the user never has to hold upcoming work in their head, or r
 - The queue has a fixed shape: one list of plain bullets with no numbers, then a "Held" heading with its own plain bullets. The order is the priority, and the top item is next. Nothing else, ever: no other sections, no tags, no statuses, no dates on items.
 - A held item starts with why it is held, in plain words.
 - If an item doesn't fit, put it in the nearest existing part. Never add a part to make it fit.
+- An item's long detail, such as a plan or a walkthrough, goes in a file in `queue-attachments/`, and so does any file kept for an item. The item says where the file is. What stays in the item is whatever is needed to order the queue and see what depends on what without opening the file. "The new ordering system will be connected to Stripe" stays for that reason.
+- Every file in `queue-attachments/` has a queue item that points to it. Create the folder when it is first needed. Where the project uses git, git always ignores it, so nothing in it is published by accident.
 - Keep the queue up to date without being asked. Add work that comes up and isn't being done now. Remove an item once it is done, and committed where the project uses git.
 - The user talks to the queue in ordinary words, such as "queue that" or "what's in the queue?".
 - You may recommend which item comes next, with a one-line reason, and you may suggest new items. A suggestion the user hasn't agreed to goes under "Held".

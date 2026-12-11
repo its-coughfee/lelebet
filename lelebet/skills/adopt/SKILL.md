@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Adopt
 
-Set this project up with Lelebet's four pieces: `QUEUE.md`, `SPEC.md`, `research/` and `temp/`, all at the top of the project folder. Do the steps in order.
+Set this project up with Lelebet's five pieces: `QUEUE.md`, `SPEC.md`, `research/`, `queue-attachments/` and `temp/`, all at the top of the project folder. Do the steps in order.
 
 Before anything else, read the plugin's rules at `${CLAUDE_PLUGIN_ROOT}/skill-nonspecific-rules.md` (the `skill-nonspecific-rules.md` two folders above this file). A project that hasn't been adopted isn't given them at the start of the session, so this is where you learn the queue's fixed shape and the rest. Follow them from here to the end of the session. Convert, move or delete nothing without the user's yes.
 
@@ -14,6 +14,7 @@ Before anything else, read the plugin's rules at `${CLAUDE_PLUGIN_ROOT}/skill-no
    - The queue: a to-do, tasks, backlog, roadmap or "next steps" file, or a section like that inside `CLAUDE.md`, the README or a notes file. A `QUEUE.md` that exists but doesn't have the fixed shape counts as something to convert.
    - The spec: a design, decisions, requirements or architecture file, a folder of decision records, or sections of `CLAUDE.md` or the README that say what the project is meant to be and why.
    - `research/`: a folder or files that hold research already done for the project, such as `docs/research`, `notes` or saved reports.
+   - `queue-attachments/`: nothing to hunt for. It is filled as the queue is converted.
    - `temp/`: a folder such as `tmp`, `scratch`, `inbox` or `drafts` that holds files brought in to be read once.
 
    If the project is empty, or nothing resembling a piece turns up, that piece is simply "nothing found".
@@ -21,16 +22,16 @@ Before anything else, read the plugin's rules at `${CLAUDE_PLUGIN_ROOT}/skill-no
 2. **Report what you found, piece by piece.** For each piece, say in one line what you found and where, or that nothing was found. Where something can be converted, say what converting would do to it, including anything that won't fit and where that would go instead. Then offer the conversions, one piece at a time, and wait for the answer to each.
 
 3. **Convert what the user says yes to.**
-   - The queue: rewrite the items as plain bullets in the fixed shape, in the order the source gave them. An item with a status, tag or date keeps only its words. An item that was blocked, waiting or only an idea goes under "Held", starting with why it is held. Leave out items the source marks as done. An item that doesn't fit goes in the nearest existing part.
+   - The queue: rewrite the items as plain bullets in the fixed shape, in the order the source gave them. An item with a status, tag or date keeps only its words. An item's long detail, such as a walkthrough or a plan, moves as it is into a file in `queue-attachments/`, and the item says where the file is and keeps what the rules say must stay in it. An item that was blocked, waiting or only an idea goes under "Held", starting with why it is held. Leave out items the source marks as done. An item that doesn't fit goes in the nearest existing part.
    - The spec: one line per decision, only what is true now, with a short "because" where the source gives a reason. Use only what is written down. Never guess at a decision nobody stated, and leave out history and superseded decisions.
    - `research/`: move the files across as they are, without rewriting them. Where a file has no date in it, add the date the file was last changed, so its age can be judged later.
    - `temp/`: move the files across.
 
    After converting a piece, leave its source where it is and ask once whether to delete it. Where the source is a section inside a file that has other content, offer to remove just that section. Delete only on the user's yes.
 
-4. **Put empty pieces where nothing was found or the user said no.** Create `QUEUE.md` with its "Queue" heading and its "Held" heading and no items, `SPEC.md` with a heading and no lines, and empty `research/` and `temp/` folders. Tell the user in a line or two what each is for.
+4. **Put empty pieces where nothing was found or the user said no.** Create `QUEUE.md` with its "Queue" heading and its "Held" heading and no items, `SPEC.md` with a heading and no lines, and empty `research/`, `queue-attachments/` and `temp/` folders. Tell the user in a line or two what each is for.
 
-5. **Settle the decisions kept in the project's CLAUDE.md.** Where the project uses git, make sure git ignores `temp/`, and ask the git question from the rules, both parts in one message, for whichever of its two lines is missing. Ask the sync question from the rules if it applies and its line is missing. If the project has no `CLAUDE.md`, create one to hold the lines.
+5. **Settle the decisions kept in the project's CLAUDE.md.** Where the project uses git, make sure git ignores `temp/` and `queue-attachments/`, and ask the git question from the rules, both parts in one message, for whichever of its two lines is missing. Ask the sync question from the rules if it applies and its line is missing. If the project has no `CLAUDE.md`, create one to hold the lines.
 
 6. **Check, then report.** Open `QUEUE.md` and `SPEC.md` again and confirm they are whole and in shape. Fix anything that isn't. Then report in a few plain lines: what was converted and from where, what was created empty, what was deleted, and what was left alone. Where the project uses git, offer to commit as the rules say.
 

@@ -17,6 +17,7 @@ Left alone, Claude keeps adding to a to-do file: new sections, statuses, tags, d
 - `QUEUE.md` is the queue: one list of plain bullets, then a "Held" heading with its own bullets. The order is the priority and the top item is next. It never gets any other parts.
 - `SPEC.md` is the spec: one line per decision, with a short "because" where the reason isn't obvious. It says only what is true now, so a changed decision replaces the old line.
 - `research/` holds the research done for the project, one file per question, so the same question isn't researched twice.
+- `queue-attachments/` holds files that queue items point to, such as a long plan or a walkthrough, so the queue itself stays short. Every file in it belongs to a queue item, and git always ignores it.
 - `temp/` is for files that are brought in, read once and thrown away.
 
 ## How it works
