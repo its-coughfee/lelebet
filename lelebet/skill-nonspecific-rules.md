@@ -1,6 +1,6 @@
 # Lelebet rules
 
-These rules come from the Lelebet plugin and apply for the whole session. Lelebet keeps five things at the top of the project folder: `QUEUE.md` (the queue), `SPEC.md` (the spec), `research/`, `queue-attachments/` and `temp/`. Its four commands are `/lelebet:adopt`, `/lelebet:rescan`, `/lelebet:close` and `/lelebet:research`. These rules are given only in a project that has a `QUEUE.md`, which is how Lelebet knows the project was adopted.
+These rules come from the Lelebet plugin and apply for the whole session. Lelebet keeps six things at the top of the project folder: `QUEUE.md` (the queue), `SPEC.md` (the spec), `MAP.md` (the map), `research/`, `queue-attachments/` and `temp/`. Its four commands are `/lelebet:adopt`, `/lelebet:rescan`, `/lelebet:close` and `/lelebet:research`. These rules are given only in a project that has a `QUEUE.md`, which is how Lelebet knows the project was adopted.
 
 ## The queue
 
@@ -27,6 +27,16 @@ The queue exists so the user never has to hold upcoming work in their head, or r
 - Read it before changing anything it covers, so a deliberate decision isn't undone.
 - `/lelebet:close` creates and updates it. Explain it when the user asks or when it bears on the work.
 
+## The map
+
+`MAP.md` says what each folder and each file a person uses is for, so a file nobody uses is caught when it is made, and a folder this session never opened is still in view when something belongs there.
+
+- A line is earned by every folder and by every file a person uses, such as a document, a PDF, a slide deck, a spreadsheet or an image someone looks at. Scripts, configuration and other machinery earn no line, and neither do Lelebet's own pieces. Many like files that form a set get one line.
+- A line is a bullet that starts with the path in backticks and then says what it is for. A file's line also says who uses it and when. Example: "- `guide/checklist.pdf`: the packing checklist, read by the user the night before a trip." A folder's files may sit indented under its line by name alone, and a set is written with a star, as in `photos/*.jpg`.
+- Before making a folder or a file a person uses, read the map to choose where it goes, and write its line in the same turn. If you can't say who will use a file and when, tell the user before making it.
+- The map puts a folder in view. It does not decide what belongs there.
+- The start of a session may list paths that no map line covers. Tell the user as a fact and carry on. `/lelebet:close` settles them.
+
 ## Research
 
 `research/` holds the research done for the project, so the same question isn't researched twice.
@@ -37,8 +47,8 @@ The queue exists so the user never has to hold upcoming work in their head, or r
 
 - Where the project uses git, offer to commit each change when it is finished, and commit only on the user's yes, because the user might not have finished the thought. A yes covers the commit only: do not push as part of it. `/lelebet:close` offers the push. There is no end-of-session commit.
 - If you see changes you didn't make (files edited, added or deleted), say so plainly and name them. Treat them as the user's own work. Never undo or reset them.
-- Change `QUEUE.md` and `SPEC.md` only with the editing tools, never through a shell command such as a redirect, `sed -i` or a script, because a shell can hold a stale view of a synced file and silently overwrite it.
-- If a save to the queue or spec fails, try once more, then open the file to check it is whole, and tell the user that a sync tool or an open editor is the likely cause.
+- Change `QUEUE.md`, `SPEC.md` and `MAP.md` only with the editing tools, never through a shell command such as a redirect, `sed -i` or a script, because a shell can hold a stale view of a synced file and silently overwrite it.
+- If a save to the queue, spec or map fails, try once more, then open the file to check it is whole, and tell the user that a sync tool or an open editor is the likely cause.
 - `temp/` is for files that are brought in, read once and thrown away, such as a report from an outside research tool. Where the project uses git, git ignores it.
 
 ## Decisions kept in the project's CLAUDE.md
@@ -49,6 +59,8 @@ Each is one line in the project's `CLAUDE.md`. If a line is missing when it is n
 
 - `Lelebet: QUEUE.md and SPEC.md are gitignored.`
 - `Lelebet: QUEUE.md and SPEC.md are not gitignored.`
+
+`MAP.md` follows the same answer as the queue and spec.
 
 The second part is `research/`. Recommend gitignoring it, because research can hold details that weren't meant to be published. Its line reads either:
 

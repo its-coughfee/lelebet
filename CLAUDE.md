@@ -6,7 +6,7 @@ The queue (`QUEUE.md`) and spec (`SPEC.md`) are kept by the Lelebet plugin itsel
 
 ## Where things are
 
-- `lelebet/` is the plugin: `skill-nonspecific-rules.md`, `hooks/hooks.json`, `skills/adopt/SKILL.md`, `skills/rescan/SKILL.md`, `skills/close/SKILL.md`, `skills/research/SKILL.md` and `.claude-plugin/plugin.json`.
+- `lelebet/` is the plugin: `skill-nonspecific-rules.md`, `hooks/hooks.json`, `hooks/check-map.sh`, `skills/adopt/SKILL.md`, `skills/rescan/SKILL.md`, `skills/close/SKILL.md`, `skills/research/SKILL.md` and `.claude-plugin/plugin.json`.
 - `.claude-plugin/marketplace.json` lists the plugin so it can be installed from this folder.
 - Claude Code finds the plugin through the "lelebet" entry in `~\.claude\settings.json`, which holds this folder's path. If this folder moves or is renamed, that entry must change.
 - Lelebet is switched on for every project on this machine, with `"lelebet@lelebet": true` under `enabledPlugins` in `~\.claude\settings.json`. Its rules load only in a project that has a `QUEUE.md`, which `/lelebet:adopt` creates.
@@ -15,7 +15,7 @@ The queue (`QUEUE.md`) and spec (`SPEC.md`) are kept by the Lelebet plugin itsel
 
 - Do not add to the design. If something doesn't fit, say so in a sentence and leave the structure alone. The whole point of Lelebet is that Claude stops growing things.
 - `skill-nonspecific-rules.md` holds only rules that belong to no single skill. A rule that one skill owns goes in that skill's file, and is not repeated in the rules file.
-- Build nothing that needs Python or any other installed runtime.
+- Build nothing that needs Python or any other installed runtime. A shell script run by the hook is allowed.
 - Write the plugin's files for any user ("the user"), not for its-coughfee by name.
 - When the plugin changes, raise the version in `lelebet/.claude-plugin/plugin.json`.
 - Throughliner's installed copy under `~\.claude\plugins\cache\flintcraft\throughliner\` is a working example of plugin packaging on this machine. Use it for shape only, never content.

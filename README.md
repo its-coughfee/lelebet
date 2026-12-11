@@ -1,6 +1,6 @@
 # Lelebet
 
-Lelebet is a very small Claude Code plugin. It keeps two files in your project trustworthy: a queue of upcoming work and a spec of what the project is meant to be.
+Lelebet is a very small Claude Code plugin. It keeps three files in your project trustworthy: a queue of upcoming work, a spec of what the project is meant to be, and a map of what each folder and file is for.
 
 ## The name
 
@@ -16,6 +16,7 @@ Left alone, Claude keeps adding to a to-do file: new sections, statuses, tags, d
 
 - `QUEUE.md` is the queue: one list of plain bullets, then a "Held" heading with its own bullets. The order is the priority and the top item is next. It never gets any other parts.
 - `SPEC.md` is the spec: one line per decision, with a short "because" where the reason isn't obvious. It says only what is true now, so a changed decision replaces the old line.
+- `MAP.md` is the map: one line for each folder and each file a person uses, saying what it is for, who uses it and when. Claude writes a file's line when it makes the file, so a file nobody will use is caught straight away, not weeks later.
 - `research/` holds the research done for the project, one file per question, so the same question isn't researched twice.
 - `queue-attachments/` holds files that queue items point to, such as a long plan or a walkthrough, so the queue itself stays short. Every file in it belongs to a queue item, and git always ignores it.
 - `temp/` is for files that are brought in, read once and thrown away.
@@ -24,10 +25,10 @@ Left alone, Claude keeps adding to a to-do file: new sections, statuses, tags, d
 
 There are five parts.
 
-- **The rules.** A short rules file is handed to Claude at the start of every session in a project you have adopted. Claude reads the queue before answering, keeps it up to date without being asked, and reads the spec before changing anything it covers. You talk to the queue in ordinary words, such as "queue that" or "what's in the queue?".
+- **The rules.** A short rules file is handed to Claude at the start of every session in a project you have adopted. Claude reads the queue before answering, keeps it up to date without being asked, and reads the spec before changing anything it covers. You talk to the queue in ordinary words, such as "queue that" or "what's in the queue?". The start of a session also lists any folder, document, image or spreadsheet that the map has no line for.
 - **`/lelebet:adopt`.** Run once to set a project up, whether it is full or empty. Claude hunts for anything that already does the job of the queue, the spec, the research folder or the temp folder, such as a to-do file or a design document, and offers to convert it. Where it finds nothing, it puts an empty one in place. When it is done it offers to talk through the project itself.
 - **`/lelebet:rescan`.** Claude goes back through the conversation and checks it against the queue: work that came up and wasn't written down, finished items still listed, and held items that are no longer held. It then opens the queue again to confirm each change was really saved.
-- **`/lelebet:close`.** Run at the end of a session. It rescans, updates the spec and the project's `CLAUDE.md`, tidies the queue, offers to clear `temp/`, and offers to push your commits. In a synced folder it also offers to delete heavy folders that tools rebuild, such as `node_modules`.
+- **`/lelebet:close`.** Run at the end of a session. It rescans, updates the spec, the map and the project's `CLAUDE.md`, asks what to do with each file the map has no line for, tidies the queue, offers to clear `temp/`, and offers to push your commits. In a synced folder it also offers to delete heavy folders that tools rebuild, such as `node_modules`.
 - **`/lelebet:research`.** Run it, or just ask Claude to research something. Claude looks in `research/` first and answers from there if it can. If the answer is missing, inconclusive or possibly out of date, it sharpens the question with you and offers three ways to research it: a brief you paste into an outside research tool such as Gemini, subagents in Claude Code, or planned web searches in the session. The result is saved in `research/`.
 
 Rescan and close never tell you that nothing was missed. Claude can't know what has dropped out of its view, so it says so.
@@ -64,4 +65,4 @@ To stop using it in a project, delete or rename that project's `QUEUE.md`. To sw
 }
 ```
 
-Nothing in Lelebet needs Python or any other installed runtime.
+Nothing in Lelebet needs Python or any other installed runtime. Its one hook runs a short shell script.
