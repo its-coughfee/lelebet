@@ -66,4 +66,6 @@ To stop using it in a project, delete or rename that project's `QUEUE.md`. To sw
 }
 ```
 
+Claude's replies run longer the more rules it has loaded. Adopt offers to turn on Claude Code's concise output style for the project, and you can do it by hand at any time with `/output-style concise`.
+
 Nothing in Lelebet needs Python or any other installed runtime. Its one hook runs a short shell script.
