@@ -17,7 +17,8 @@ If the project has no `QUEUE.md`, it hasn't been set up for Lelebet. Say so, poi
    - Items above "Held" whose own words say they are waiting on something or shouldn't be done yet. Move each to "Held".
 2. Make those changes to `QUEUE.md`, inside the fixed shape.
 3. Open `QUEUE.md` again and confirm each change is really there. Fix any that isn't. If a save fails, follow the failed-save rule.
-4. Report what changed, in a few plain lines: what was added, what was removed, and where any item moved to. If nothing needed changing, say so. Then say this sentence, word for word:
+4. Open the project list at `${CLAUDE_PLUGIN_DATA}/projects.md`. If an entry has this project's folder path, leave the list alone. Otherwise look for an entry whose folder no longer holds a `QUEUE.md`, ask the user whether that entry is this project, and on a yes correct its path. If there is no such entry, or the user says no, ask what they call this project and add a bullet with that name and the project's full folder path in backticks, creating the file if it isn't there.
+5. Report what changed, in a few plain lines: what was added, what was removed, where any item moved to, and any change to the project list. If nothing needed changing, say so. Then say this sentence, word for word:
 
    "I can't tell whether any of our earlier conversation has dropped out of view, so this is what I could still see rather than a guarantee I've caught everything."
 

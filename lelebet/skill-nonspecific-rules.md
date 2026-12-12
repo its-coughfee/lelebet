@@ -46,6 +46,13 @@ These rules come from the Lelebet plugin and apply for the whole session. Lelebe
 
 - When the user asks for research, in ordinary words such as "research that" or with `/lelebet:research`, follow the research skill.
 
+## The project list
+
+The start of the session says where the list of the user's projects is. An entry is a bullet with the project's name and its full folder path.
+
+- If an entry's folder has no `QUEUE.md`, tell the user and ask where the project went.
+- The user renames or removes an entry in ordinary words.
+
 ## Working in the project
 
 - Where the project uses git, offer to commit each change when it is finished, and commit only on the user's yes. A yes covers the commit only: do not push as part of it. `/lelebet:close` offers the push. There is no end-of-session commit.
