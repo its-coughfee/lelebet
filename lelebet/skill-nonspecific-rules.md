@@ -13,7 +13,7 @@ These rules come from the Lelebet plugin and apply for the whole session. Lelebe
 - A check is something to confirm before it can be relied on. Queue one only when the thing can't be confirmed in the session that built it and you can say in one line what would be seen if it works. Anything you can confirm on the spot, confirm then.
 - Each check is its own ordinary queue item, and its steps go in `queue-attachments/`. An item that depends on a check goes under "Held" and names the check it waits on.
 - A check that passes is removed like any finished item. One that fails is replaced by an item for the fix, and anything held on the check is then held on the fix.
-- Keep the queue up to date without being asked. Add work that comes up and isn't being done now. Remove an item once it is done, and committed where the project uses git.
+- Keep the queue up to date without being asked. Add work that comes up and isn't being done now. Remove an item once it is done, and committed where the project uses git, and delete its files in `queue-attachments/` with it, without asking.
 - The user talks to the queue in ordinary words, such as "queue that" or "what's in the queue?".
 - When the user shares an idea, talk it through first. Once it is designed, or the user wants to move on, queue it and tell the user where you put it, with a one-line reason. Do not ask whether to build it. Build it only when the user says to.
 - You may recommend which item comes next, with a one-line reason, and you may suggest new items. A suggestion the user hasn't agreed to goes under "Held".
@@ -52,6 +52,9 @@ The start of the session says where the list of the user's projects is. An entry
 
 - If an entry's folder has no `QUEUE.md`, tell the user and ask where the project went.
 - The user renames or removes an entry in ordinary words.
+- To put an item in another project's queue, find the project in the list and place the item in its `QUEUE.md` as you would here, saying where it went and why. Long detail goes in that project's `queue-attachments/`. If the name matches no entry, ask which project is meant.
+- An item may wait on an item in another project's queue. Hold it with a reason naming that project and the thing, and add words to the other item saying which project waits. If the thing isn't queued there, queue it first.
+- When you finish an item another project waits on, move the waiting item up in that project's queue and tell the user where it went.
 
 ## Working in the project
 
@@ -89,7 +92,4 @@ Check for this at the start of the session. If both are true and there is no lin
 - `Lelebet: heavy folders are kept out of sync.`
 - `Lelebet: heavy folders are left in sync.`
 
-How to keep a folder out of sync, for each sync tool found:
-
-- Obsidian Sync: Settings → Sync → Excluded folders → Manage, on each device. It never syncs folders whose names start with a dot, other than its own settings folder.
-- Google Drive for desktop has no setting that excludes one folder inside My Drive. The folder has to be deleted (`/lelebet:close` offers this for folders that tools rebuild) or kept outside Drive.
+For each sync tool found, look up its current way of keeping a folder out of sync and give the user the steps. If you can't look it up, say so.

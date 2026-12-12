@@ -22,7 +22,7 @@ If the project has no `QUEUE.md`, it hasn't been set up for Lelebet. Say so, poi
 
 6. **Check the project list.** Open `${CLAUDE_PLUGIN_DATA}/projects.md`. If an entry has this project's folder path, leave the list alone. Otherwise look for an entry whose folder no longer holds a `QUEUE.md`, ask the user whether that entry is this project, and on a yes correct its path. If there is no such entry, or the user says no, ask what they call this project and add a bullet with that name and the project's full folder path in backticks, creating the file if it isn't there.
 
-7. **Make the final queue moves.** Put the queue in the state a new session should find it. Fix any item that points at a file that has since been renamed or moved. Then list what is in `queue-attachments/`. For each file that no queue item points to, name it and ask whether it needs a queue item or can be deleted. Delete only on the user's yes.
+7. **Make the final queue moves.** Put the queue in the state a new session should find it. Fix any item that points at a file that has since been renamed or moved. Then list what is in `queue-attachments/`. For each file that no queue item points to: where you can see that its item was finished, delete it without asking. Where you can't tell, name it and ask whether it needs a queue item or can be deleted, and delete it only on the user's yes.
 
 8. **Offer to clear `temp/`.** If `temp/` holds anything, list each file with its date and offer once to clear it. Delete only on the user's yes. If the user edited a file in there, say so by name and delete it only if they say yes to that file.
 
