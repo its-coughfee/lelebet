@@ -1,6 +1,6 @@
 # Lelebet
 
-This folder is where the Lelebet plugin is developed. Lelebet is a Claude Code plugin (Solomon Islands Pijin for "a little bit") that keeps a project's queue and spec trustworthy with one rules file and four commands: adopt, rescan, close and research.
+This folder is where the Lelebet plugin is developed. Lelebet is a Claude Code plugin (Solomon Islands Pijin for "a little bit") that keeps a project's queue, spec and map trustworthy with one rules file and four commands: adopt, rescan, close and research.
 
 The queue (`QUEUE.md`) and spec (`SPEC.md`) are kept by the Lelebet plugin itself, which gives its rules at the start of each session. Read `SPEC.md` before changing the plugin.
 

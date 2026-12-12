@@ -7,7 +7,7 @@
     {
       "name": "lelebet",
       "source": "./lelebet",
-      "description": "Keeps a project's queue and spec trustworthy with one rules file and four commands: adopt, rescan, close and research."
+      "description": "Keeps a project's queue, spec and map trustworthy with one rules file and four commands: adopt, rescan, close and research."
     }
   ]
 }
