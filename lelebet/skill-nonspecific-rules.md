@@ -62,7 +62,7 @@ Each is one line in the project's `CLAUDE.md`. If a line is missing when it is n
 
 `MAP.md` follows the same answer as the queue and spec.
 
-The second part is `research/`. Recommend gitignoring it, because research can hold details that weren't meant to be published. Its line reads either:
+The second part is `research/`. Recommend gitignoring it, and say that research can hold details that weren't meant to be published. Its line reads either:
 
 - `Lelebet: research/ is gitignored.`
 - `Lelebet: research/ is not gitignored.`
