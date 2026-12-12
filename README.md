@@ -14,7 +14,7 @@ Left alone, Claude keeps adding to a to-do file: new sections, statuses, tags, d
 
 ## What it keeps in your project
 
-- `QUEUE.md` is the queue: one list of plain bullets, then a "Held" heading with its own bullets. The order is the priority and the top item is next. It never gets any other parts.
+- `QUEUE.md` is the queue: one list of plain bullets, then a "Held" heading with its own bullets. The order is the priority and the top item is next. It never gets any other parts. Something that can't be confirmed on the spot is queued as a check, an ordinary item of its own.
 - `SPEC.md` is the spec: one line per decision, with a short "because" where the reason isn't obvious. It says only what is true now, so a changed decision replaces the old line.
 - `MAP.md` is the map: one line for each folder and each file a person uses, saying what it is for, who uses it and when. Claude writes a file's line when it makes the file, so a file nobody will use is caught straight away, not weeks later.
 - `research/` holds the research done for the project, one file per question, so the same question isn't researched twice.
