@@ -4,14 +4,12 @@ These rules come from the Lelebet plugin and apply for the whole session. Lelebe
 
 ## The queue
 
-The queue exists so the user never has to hold upcoming work in their head, or record it themselves before they can talk about it.
-
 - Read `QUEUE.md` at the start of the session, before answering the first message.
 - The queue has a fixed shape: one list of plain bullets with no numbers, then a "Held" heading with its own plain bullets. The order is the priority, and the top item is next. Nothing else, ever: no other sections, no tags, no statuses, no dates on items.
 - A held item starts with why it is held, in plain words.
 - If an item doesn't fit, put it in the nearest existing part. Never add a part to make it fit.
 - An item's long detail, such as a plan or a walkthrough, goes in a file in `queue-attachments/`, and so does any file kept for an item. The item says where the file is. What stays in the item is whatever is needed to order the queue and see what depends on what without opening the file. "The new ordering system will be connected to Stripe" stays for that reason.
-- Every file in `queue-attachments/` has a queue item that points to it. Create the folder when it is first needed. Where the project uses git, git always ignores it, so nothing in it is published by accident.
+- Every file in `queue-attachments/` has a queue item that points to it. Create the folder when it is first needed. Where the project uses git, git always ignores it.
 - Keep the queue up to date without being asked. Add work that comes up and isn't being done now. Remove an item once it is done, and committed where the project uses git.
 - The user talks to the queue in ordinary words, such as "queue that" or "what's in the queue?".
 - When the user shares an idea, talk it through first. Once it is designed, or the user wants to move on, queue it and tell the user where you put it, with a one-line reason. Do not ask whether to build it. Build it only when the user says to.
@@ -25,13 +23,13 @@ The queue exists so the user never has to hold upcoming work in their head, or r
 - One line per decision, with a short "because" on the end where the reason isn't obvious. Example: "Queue items are plain bullets, because reordering numbered items costs extra writes."
 - A "because" says what the decision is for or what it guards against. History is not a reason: leave out what happened before, what was tried, and options that weren't chosen.
 - When a decision changes, replace the old line and its reason. No dated entries, no history, no separate section for reasons.
-- Read it before changing anything it covers, so a deliberate decision isn't undone.
+- Read it before changing anything it covers.
 - Keep the spec up to date without being asked. When the user makes or changes a decision about what the project is meant to be, write its line in the same turn.
 - `/lelebet:close` checks it again, and creates it where a project has none. Explain it when the user asks or when it bears on the work.
 
 ## The map
 
-`MAP.md` says what each folder and each file a person uses is for, so a file nobody uses is caught when it is made, and a folder this session never opened is still in view when something belongs there.
+`MAP.md` says what each folder and each file a person uses is for.
 
 - A line is earned by every folder and by every file a person uses, such as a document, a PDF, a slide deck, a spreadsheet or an image someone looks at. Scripts, configuration and other machinery earn no line, and neither do Lelebet's own pieces. Many like files that form a set get one line.
 - A line is a bullet that starts with the path in backticks and then says what it is for. A file's line also says who uses it and when. Example: "- `guide/checklist.pdf`: the packing checklist, read by the user the night before a trip." A folder's files may sit indented under its line by name alone, and a set is written with a star, as in `photos/*.jpg`.
@@ -41,15 +39,15 @@ The queue exists so the user never has to hold upcoming work in their head, or r
 
 ## Research
 
-`research/` holds the research done for the project, so the same question isn't researched twice.
+`research/` holds the research done for the project.
 
 - When the user asks for research, in ordinary words such as "research that" or with `/lelebet:research`, follow the research skill.
 
 ## Working in the project
 
-- Where the project uses git, offer to commit each change when it is finished, and commit only on the user's yes, because the user might not have finished the thought. A yes covers the commit only: do not push as part of it. `/lelebet:close` offers the push. There is no end-of-session commit.
+- Where the project uses git, offer to commit each change when it is finished, and commit only on the user's yes. A yes covers the commit only: do not push as part of it. `/lelebet:close` offers the push. There is no end-of-session commit.
 - If you see changes you didn't make (files edited, added or deleted), say so plainly and name them. Treat them as the user's own work. Never undo or reset them.
-- Change `QUEUE.md`, `SPEC.md` and `MAP.md` only with the editing tools, never through a shell command such as a redirect, `sed -i` or a script, because a shell can hold a stale view of a synced file and silently overwrite it.
+- Change `QUEUE.md`, `SPEC.md` and `MAP.md` only with the editing tools, never through a shell command such as a redirect, `sed -i` or a script.
 - If a save to the queue, spec or map fails, try once more, then open the file to check it is whole, and tell the user that a sync tool or an open editor is the likely cause.
 - `temp/` is for files that are brought in, read once and thrown away, such as a report from an outside research tool. Where the project uses git, git ignores it.
 
@@ -73,7 +71,7 @@ Make the project's `.gitignore` match each answer. If a line says "not gitignore
 
 **Sync.** Asked only when both of these are true:
 
-- The project is synced: its path is inside My Drive, OneDrive, Dropbox or iCloud, or there is a `.obsidian` folder in the project or in a folder above it. Check for every one of these, because a project can be synced by more than one tool at once.
+- The project is synced: its path is inside My Drive, OneDrive, Dropbox or iCloud, or there is a `.obsidian` folder in the project or in a folder above it. Check for every one of these.
 - The project holds a heavy folder: `node_modules`, `.venv`, `venv`, `__pycache__`, `.cache`, `.next`, `.vite`, `.turbo`, `.pytest_cache`, or any other folder with more than 1,000 files.
 
 Check for this at the start of the session. If both are true and there is no line, name the folders and every sync tool found, and recommend keeping them out of sync, then record the answer as either:

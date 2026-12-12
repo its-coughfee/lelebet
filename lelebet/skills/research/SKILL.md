@@ -5,7 +5,7 @@ description: Research a question for the project. Checks the project's research 
 
 # Research
 
-Answer a research question for the project without researching the same thing twice. The Lelebet rules given at the start of the session still apply. Do the steps in order.
+Answer a research question for the project. The Lelebet rules given at the start of the session still apply. Do the steps in order.
 
 If the project has no `QUEUE.md`, it hasn't been set up for Lelebet. Say so, point the user to `/lelebet:adopt`, and stop.
 
