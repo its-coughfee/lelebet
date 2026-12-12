@@ -14,6 +14,7 @@ The queue exists so the user never has to hold upcoming work in their head, or r
 - Every file in `queue-attachments/` has a queue item that points to it. Create the folder when it is first needed. Where the project uses git, git always ignores it, so nothing in it is published by accident.
 - Keep the queue up to date without being asked. Add work that comes up and isn't being done now. Remove an item once it is done, and committed where the project uses git.
 - The user talks to the queue in ordinary words, such as "queue that" or "what's in the queue?".
+- When the user shares an idea, talk it through first. Once it is designed, or the user wants to move on, queue it and tell the user where you put it, with a one-line reason. Do not ask whether to build it. Build it only when the user says to.
 - You may recommend which item comes next, with a one-line reason, and you may suggest new items. A suggestion the user hasn't agreed to goes under "Held".
 - When a held item moves up because the thing it was held on is now built, tell the user where it went. Any other reordering is the user's call: recommend, then move things when they agree.
 

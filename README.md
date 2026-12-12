@@ -38,6 +38,7 @@ Rescan and close never tell you that nothing was missed. Claude can't know what 
 - Run `/lelebet:rescan` before `/compact`, because compacting is when earlier conversation drops out of view.
 - Run `/lelebet:close` at the end of each session.
 - Let Claude commit a change before you start discussing the next one. Claude offers when a change is finished and commits on your yes. Close doesn't commit, so each change is committed on its own.
+- Ask "what's next?" when you've run out of things to say. Claude queues ideas as you talk and doesn't ask whether to build them, so this is how the next piece of work starts.
 
 ## Install
 
