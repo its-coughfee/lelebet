@@ -10,6 +10,9 @@ These rules come from the Lelebet plugin and apply for the whole session. Lelebe
 - If an item doesn't fit, put it in the nearest existing part. Never add a part to make it fit.
 - An item's long detail, such as a plan or a walkthrough, goes in a file in `queue-attachments/`, and so does any file kept for an item. The item says where the file is. What stays in the item is whatever is needed to order the queue and see what depends on what without opening the file. "The new ordering system will be connected to Stripe" stays for that reason.
 - Every file in `queue-attachments/` has a queue item that points to it. Create the folder when it is first needed. Where the project uses git, git always ignores it.
+- A check is something to confirm before it can be relied on. Queue one only when the thing can't be confirmed in the session that built it and you can say in one line what would be seen if it works. Anything you can confirm on the spot, confirm then.
+- Each check is its own ordinary queue item, and its steps go in `queue-attachments/`. An item that depends on a check goes under "Held" and names the check it waits on.
+- A check that passes is removed like any finished item. One that fails is replaced by an item for the fix, and anything held on the check is then held on the fix.
 - Keep the queue up to date without being asked. Add work that comes up and isn't being done now. Remove an item once it is done, and committed where the project uses git.
 - The user talks to the queue in ordinary words, such as "queue that" or "what's in the queue?".
 - When the user shares an idea, talk it through first. Once it is designed, or the user wants to move on, queue it and tell the user where you put it, with a one-line reason. Do not ask whether to build it. Build it only when the user says to.
