@@ -5,4 +5,5 @@ temp/
 queue-attachments/
 research/
 slips.md
+CLAUDE.md
 .claude/settings.local.json
