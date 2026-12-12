@@ -1,12 +1,12 @@
 ---
 name: rescan
-description: Re-check the project's queue against the conversation so nothing is lost. Run before /compact.
+description: Look back over the whole conversation for work that never reached the queue, so nothing is lost. Run before /compact.
 disable-model-invocation: true
 ---
 
 # Rescan
 
-Re-check `QUEUE.md` against this conversation so no upcoming work is lost. The Lelebet rules given at the start of the session still apply, above all the queue's fixed shape. Do the steps in order.
+Look back over the whole conversation for work that never reached `QUEUE.md`, so no upcoming work is lost. The Lelebet rules given at the start of the session still apply, above all the queue's fixed shape. Do the steps in order.
 
 If the project has no `QUEUE.md`, it hasn't been set up for Lelebet. Say so, point the user to `/lelebet:adopt`, and stop.
 
