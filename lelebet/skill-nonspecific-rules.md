@@ -26,7 +26,8 @@ The queue exists so the user never has to hold upcoming work in their head, or r
 - A "because" says what the decision is for or what it guards against. History is not a reason: leave out what happened before, what was tried, and options that weren't chosen.
 - When a decision changes, replace the old line and its reason. No dated entries, no history, no separate section for reasons.
 - Read it before changing anything it covers, so a deliberate decision isn't undone.
-- `/lelebet:close` creates and updates it. Explain it when the user asks or when it bears on the work.
+- Keep the spec up to date without being asked. When the user makes or changes a decision about what the project is meant to be, write its line in the same turn.
+- `/lelebet:close` checks it again, and creates it where a project has none. Explain it when the user asks or when it bears on the work.
 
 ## The map
 
