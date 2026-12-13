@@ -185,10 +185,15 @@
 
 - Product means what Lelebet does in a user's project; process means how this project writes and publishes the plugin's files. Every section above this one is product, and this section and "Packaging" are process, so a rule for writing the plugin isn't read as something Lelebet does for users.
 - The rules file and the skills give the reason for a rule only where the rule slips without it, and a reason counts in any wording ("because", "so", "to ensure", "in case"); the reasons for decisions are kept here in the spec. This is process only: the spec Lelebet keeps in a user's project has a "because" on its lines.
+- A rule in the shipped files is written as a present-tense fact about the project, main clause first, and not as an order to Claude, because a rule stated as what is so needs no second sentence to add force.
+- A rule says what is done. A negative statement stays only where `slips.md` has a slip against it or lists the wording as allowed, because a negative is usually an echo stacked after a rule that was already complete, and a rule that can only be said as what not to do hasn't been worked out.
+- A new rule is written as a change to a rule already there wherever one exists, and stands alone only when it can't be, because a freestanding rule competes for attention with every other rule and an amendment adds nothing to compete.
+- The rules for writing rules are a few lines in this project's `CLAUDE.md` and not a file of their own, because nothing announces the moment a rule is being written, so they are followed only where they are always in view, and a separate file of them grows.
 - Where Claude should tell the user why it recommends or offers something, the shipped file words that as something to say, so the user still hears the reason.
 - `slips.md`, kept in this project only and gitignored, lists each time Claude broke a shipped rule and each reason removed from the shipped files; a rule may carry its reason only where `slips.md` has a slip against it or lists the wording as allowed by the user's decision, so the evidence for keeping a reason and the permission to keep it are one list.
 - A pre-push skill, kept in this project's `.claude/skills/pre-push/` and not in the plugin, checks the repo before a push for privacy, agreement with this spec, size and reasons; it reads and reports and edits nothing, so a finding is fixed only by the user's decision.
 - The agreement check reports a spec decision nothing carries out only when no queue item covers it, because a decision waiting to be built is not a mismatch.
+- The pre-push skill also reads the shipped files for negative statements and for rules written as orders, and reports each with a suggested wording as a present-tense statement of what is done; it rewrites none itself, because a reworded rule can change what the rule means.
 - The reasons check is a read-through by Claude and not a word search, because a reason can be written without any telltale word.
 - The pre-push skill never says the repo is safe to push, because one read can miss something.
 
