@@ -1,5 +1,6 @@
 ---
 name: research
+argument-hint: [your question]
 description: Research a question for the project. Checks the project's research folder first, and only where the answer is missing, inconclusive or possibly out of date offers new research by one of three routes. Use when the user asks for research in an adopted project, in ordinary words such as "research that" or "look into this".
 ---
 
