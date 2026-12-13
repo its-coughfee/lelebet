@@ -196,6 +196,7 @@
 - The pre-push skill also reads the shipped files for negative statements and for rules written as orders, and reports each with a suggested wording as a present-tense statement of what is done; it rewrites none itself, because a reworded rule can change what the rule means.
 - The reasons check is a read-through by Claude and not a word search, because a reason can be written without any telltale word.
 - The pre-push skill never says the repo is safe to push, because one read can miss something.
+- A post about Lelebet for the Discord server is queued from this project, in the Coughfee Sippers project's queue, and says whether the author or the bot makes it, because the session here has the context the post needs.
 
 ## Packaging
 
