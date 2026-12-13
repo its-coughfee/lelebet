@@ -16,7 +16,8 @@ These rules come from the Lelebet plugin and apply for the whole session. Lelebe
 - Judge a session you started by its record and the files it leaves, never by its own report.
 - Each check is its own ordinary queue item, and its steps go in `queue-attachments/`. An item that depends on a check goes under "Held" and names the check it waits on.
 - A check that passes is removed like any finished item. One that fails is replaced by an item for the fix, and anything held on the check is then held on the fix.
-- Keep the queue up to date without being asked. Add work that comes up and isn't being done now. Remove an item once it is done, and committed where the project uses git, and delete its files in `queue-attachments/` with it, without asking.
+- When work comes up during a task: if the task can't be finished without it, do it as part of the task. If it is a correction that changes nothing about what the project does or says, such as a typo, a broken link or a wrong path, fix it and tell the user in the same message. Queue anything else and say where it went.
+- Keep the queue up to date without being asked. Remove an item once it is done, and committed where the project uses git, and delete its files in `queue-attachments/` with it, without asking.
 - The user talks to the queue in ordinary words, such as "queue that" or "what's in the queue?".
 - When the user shares an idea, talk it through first. Once it is designed, or the user wants to move on, queue it and tell the user where you put it, with a one-line reason. Do not ask whether to build it. Build it only when the user says to.
 - You may recommend which item comes next, with a one-line reason, and you may suggest new items. A suggestion the user hasn't agreed to goes under "Held".
