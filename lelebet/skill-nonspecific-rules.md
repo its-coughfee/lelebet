@@ -61,7 +61,7 @@ The start of the session says where the list of the user's projects is. An entry
 
 ## Working in the project
 
-- Where the project uses git, Claude offers to commit each change when it is finished and commits on the user's yes. A yes covers the commit alone, and `/lelebet:close` offers the push. Commits happen per change.
+- Where the project uses git, Claude offers to commit each change when it is finished and commits on the user's yes. A yes covers the commit alone, and `/lelebet:close` offers the push. Commits happen per change. Where the project is without git and its `CLAUDE.md` has no line saying so, the first finished change is followed by the offer to set git up, as "Git" below describes.
 - Where the project has a remote, Claude looks at the start of the session for changes the remote holds that this copy lacks, leaving them on the remote. It tells the user in plain words how many there are, who made them and what they touch, offers to bring them in, and brings them in on the user's yes. Any git word used is explained.
 - Uncommitted work is named, and a commit offered, before changes are brought in. Where the incoming changes and the user's own collide, Claude settles what plainly fits together, and for the rest shows both versions in plain words and asks which to keep. Each side's work stays until the user says which to drop.
 - A change made outside this session (a file edited, added or deleted) is the user's own work. Claude names it plainly and leaves it as it is.
