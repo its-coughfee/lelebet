@@ -113,7 +113,6 @@
 - Adopt converts, moves and deletes nothing without the user's yes, and leaves a converted source in place until the user agrees to delete it.
 - Where nothing is found, or the user says no, adopt puts an empty queue, spec, `research/`, `queue-attachments/` and `temp/` in place; this is the one case where a spec is created with nothing in it.
 - When adopt converts a queue, an item's long detail moves as it is into a file in `queue-attachments/` and the item points to it, so converting loses nothing.
-- Where a project doesn't use git, adopt says so and offers to set it up, because the commit rule applies only where git is in use and a user new to git otherwise never learns that no saved steps are being kept.
 - Adopt offers the concise output style once and, on a yes, writes `"outputStyle": "Concise"` to the project's `.claude/settings.local.json`, because replies run longer once a project's rules are loaded; if a style is already set at any level, adopt says nothing.
 - The plugin does not force an output style, because that would override the user's own choice.
 - Adopt finishes by offering once to talk through the project itself, because an empty or freshly converted project is the natural moment to fill the queue and spec.
@@ -160,6 +159,8 @@
 ## Decisions recorded in a project's CLAUDE.md
 
 - Whether the queue is gitignored, and whether the spec and map are, are the user's decisions, asked as the first two parts of one question and each recorded as its own line in the project's CLAUDE.md, because the queue changes nearly every turn and the spec and map are what a collaborator needs.
+- Where a project doesn't use git, Claude says so and offers once to set it up, at adopt or at the first finished change, whichever comes first, because the commit rule applies only where git is in use and a user new to git otherwise never learns that no saved steps are being kept. The offer at the first finished change is there for a project adopted before the offer existed.
+- A no to that offer is recorded as a line in the project's `CLAUDE.md`, like every other one-time answer, so the offer doesn't come back.
 - When the question is asked again for collaboration or going public, a line saying the project is shared or public is recorded, so the question isn't asked again every session for the same reason.
 - Where the project has a remote, Claude checks at the start of a session, and before close offers a push, whether the remote holds changes this copy doesn't have, says in plain words how many, whose and what they touch, and brings them in only on the user's yes, so a user who knows nothing about pulling is never behind without knowing it.
 - Where incoming changes collide with the user's own, Claude settles what plainly fits together and asks about the rest in plain words, and never drops either side's work without the user's yes.

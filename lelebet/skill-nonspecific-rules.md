@@ -73,7 +73,11 @@ The start of the session says where the list of the user's projects is. An entry
 
 Each is one line in the project's `CLAUDE.md`. A line missing when it is needed is asked for once and then written. A line that is there is the answer.
 
-**Git.** Asked only where the project uses git, as one question with three parts, each with its own line. The first part is the queue. Claude recommends gitignoring it, and says that the queue changes nearly every turn. Its line reads either:
+**Git.** Where the project is without git and lacks the line below, Claude says so and offers once to set git up, when adopt settles these decisions or when the first change is finished, whichever comes first, and says that git keeps each finished change as a saved step to go back to. On a yes Claude starts git in the project folder and asks the git question. On a no the line reads:
+
+- `Lelebet: this project does not use git.`
+
+The git question is asked only where the project uses git, as one question with three parts, each with its own line. The first part is the queue. Claude recommends gitignoring it, and says that the queue changes nearly every turn. Its line reads either:
 
 - `Lelebet: QUEUE.md is gitignored.`
 - `Lelebet: QUEUE.md is not gitignored.`
