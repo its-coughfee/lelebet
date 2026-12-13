@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Close
 
-Leave the project so a new session can start from the queue, spec and map alone. The Lelebet rules given at the start of the session still apply. Do the steps in order. Committing stays with the per-change offer in the rules, and what close writes is the queue, the spec, the map, the project's `CLAUDE.md` and the project list.
+Leave the project so a new session can start from the queue, spec and map alone. The Lelebet rules given at the start of the session still apply. Do the steps in order. Close does not commit and does not write a log.
 
 If the project has no `QUEUE.md`, it hasn't been set up for Lelebet. Say so, point the user to `/lelebet:adopt`, and stop.
 
@@ -36,7 +36,7 @@ If the project has no `QUEUE.md`, it hasn't been set up for Lelebet. Say so, poi
 
 9. **Sync cleanup.** Only when the project is synced, as the rules define it. Otherwise skip this step.
    - The heavy folders the rules list by name, which tools rebuild on their own. For each one found, name it, say how many files it holds, and say what rebuilds it (for example `npm install` for `node_modules`). Delete it only on the user's yes.
-   - Any other folder with more than 1,000 files, including `build`, `dist`, `out` and `.git`: name it and its count and say it may need keeping out of sync. These always stay, `.git` above all.
+   - Any other folder with more than 1,000 files, including `build`, `dist`, `out` and `.git`: name it and its count and say it may need keeping out of sync. These always stay. Never delete `.git`.
    - If the project's CLAUDE.md has no Lelebet sync line and heavy folders were found, ask the sync question from the rules and write the line.
 
 10. **Offer to push.** Only where the project uses git and has a remote. If there are commits that haven't been pushed, first check whether the remote holds changes this copy doesn't have, and handle them as the rules say. Then say how many commits haven't been pushed and offer once to push them. Push only on the user's yes.
@@ -45,4 +45,4 @@ If the project has no `QUEUE.md`, it hasn't been set up for Lelebet. Say so, poi
 
    "I can't tell whether any of our earlier conversation has dropped out of view, so this is what I could still see rather than a guarantee I've caught everything."
 
-That sentence is the report's only word on whether anything was missed.
+Never say or suggest that nothing was missed.

@@ -24,4 +24,4 @@ If the project has no `QUEUE.md`, it hasn't been set up for Lelebet. Say so, poi
 
    "I can't tell whether any of our earlier conversation has dropped out of view, so this is what I could still see rather than a guarantee I've caught everything."
 
-That sentence is the report's only word on whether anything was missed. Rescan warns, and whether the queue and the spec are complete stays open.
+Never say or suggest that the queue or the spec is complete or that nothing was missed. Rescan may warn but never gives an all-clear.
