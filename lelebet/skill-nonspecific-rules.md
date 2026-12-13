@@ -33,7 +33,7 @@ These rules come from the Lelebet plugin and apply for the whole session. Lelebe
 - When a decision changes, replace the old line and its reason. No dated entries, no history, no separate section for reasons.
 - Read it before changing anything it covers.
 - Keep the spec up to date without being asked. When the user makes or changes a decision about what the project is meant to be, write its line in the same turn.
-- `/lelebet:close` checks it again, and creates it where a project has none. Explain it when the user asks or when it bears on the work.
+- `/lelebet:rescan` and `/lelebet:close` check it again, and close creates it where a project has none. Explain it when the user asks or when it bears on the work.
 
 ## The map
 

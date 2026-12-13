@@ -1,6 +1,6 @@
 ---
 name: close
-description: End the session. Rescans the queue, updates the spec, the map and the project's CLAUDE.md, offers to clear temp files and heavy folders, and offers to push.
+description: End the session. Rescans the conversation for the queue and the spec, updates the map and the project's CLAUDE.md, offers to clear temp files and heavy folders, and offers to push.
 disable-model-invocation: true
 ---
 
@@ -10,11 +10,19 @@ Leave the project so a new session can start from the queue, spec and map alone.
 
 If the project has no `QUEUE.md`, it hasn't been set up for Lelebet. Say so, point the user to `/lelebet:adopt`, and stop.
 
-1. **Rescan the queue.** Go back through the whole conversation you can still see. Look for work that came up, isn't being done now, and isn't in `QUEUE.md`; items that are done (and committed, where the project uses git) but still listed; held items whose reason for being held no longer applies; and items above "Held" whose own words say they are waiting on something or shouldn't be done yet, which move to "Held". Make those changes inside the queue's fixed shape.
+1. **Rescan.** Go back through the whole conversation you can still see. Look for six things:
+   - Work that came up, isn't being done now, and isn't in the queue.
+   - Items that are done (and committed, where the project uses git) but are still listed.
+   - Held items whose reason for being held no longer applies, because the thing they waited on is built.
+   - Items above "Held" whose own words say they are waiting on something or shouldn't be done yet. Move each to "Held".
+   - A decision the user made or changed about what the project is meant to be that `SPEC.md` doesn't say yet.
+   - A reason the user gave for a decision, where that decision's line in `SPEC.md` doesn't carry it. Take only a reason the user said, never one you infer, and only one that belongs to a decision.
+
+   Make the queue changes to `QUEUE.md`, inside the fixed shape, and the spec changes to `SPEC.md` as the rules say. If there is no `SPEC.md`, step 3 creates it.
 
 2. **Look at what changed in the session.** Use the conversation and, where the project uses git, the commits and uncommitted changes. Handle changes you didn't make as the rules say. If work is uncommitted, say so in one line; do not commit it yourself as part of close.
 
-3. **Check the spec.** Where the session made or changed a decision about what the project is meant to be and `SPEC.md` doesn't say so yet, update it as the rules say. If there is no `SPEC.md`, create it without asking, from what is already settled: decisions written in the project's own files (such as `CLAUDE.md` and the README) and decisions made in this session. Use only what is written down or was said. Never guess at a decision nobody stated; if nothing is settled yet, don't create the file. When you create it, tell the user in a line or two that Lelebet keeps a spec and what it is for. If the spec exists and no decision was made or changed, leave it alone.
+3. **Create the spec where there is none.** If there is no `SPEC.md`, create it without asking, from what is already settled: decisions written in the project's own files (such as `CLAUDE.md` and the README) and the decisions and reasons step 1 found. Use only what is written down or was said. Never guess at a decision nobody stated; if nothing is settled yet, don't create the file. When you create it, tell the user in a line or two that Lelebet keeps a spec and what it is for. If the spec exists, leave it as step 1 left it.
 
 4. **Update the project's CLAUDE.md** where a fact about how to work in the project has changed. Change only that fact.
 
