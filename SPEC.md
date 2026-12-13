@@ -30,6 +30,8 @@
 - The map check's list is cut off at about 1,200 characters with a count of the rest, so the hook's output stays far under the size Claude Code cuts at.
 - The same hook runs `hooks/check-map.sh` after those lines, which lists the paths no map line covers.
 - Claude reads the queue at the start of the session, before answering the first message.
+- Claude reads the whole queue again before it adds an item or says something isn't in it, because another session, or another tool the user runs in the same project, can change the queue after the one read at the start.
+- A project has one queue however many tools work in it, because the queue is the user's list of upcoming work and two lists would leave the order between them in the user's head.
 - Claude keeps the queue up to date without being asked, because the queue exists so the user never has to hold upcoming work in their head or record it before they can talk.
 - Work that comes up during a task is done if the task can't be finished without it, fixed and reported if it is a correction that changes nothing about what the project does or says, and queued otherwise, because without a test Claude either lets small things fall through or builds what wasn't asked for. Anything with a choice in it is queued however small it is, because the choice is the user's.
 - The user talks to the queue in ordinary words, such as "queue that".
@@ -199,12 +201,13 @@
 - The pre-push skill also reads the shipped files for negative statements and for rules written as orders, and reports each with a suggested wording as a present-tense statement of what is done; it rewrites none itself, because a reworded rule can change what the rule means.
 - The reasons check is a read-through by Claude and not a word search, because a reason can be written without any telltale word.
 - The pre-push skill never says the repo is safe to push, because one read can miss something.
+- In this project's queue, an item that only one tool should do says so in its own words, such as "Codex writes it", and each tool passes over an item that names the other, so work is assigned without a tag or a part of its own. This is process only: in a user's project either tool does whatever is next.
 - A post about Lelebet for the Discord server is queued from this project, in the Coughfee Sippers project's queue, and says whether the author or the bot makes it, because the session here has the context the post needs.
 
 ## Packaging
 
 - The plugin lives in the `lelebet` folder and is installed from this folder through a local marketplace file.
-- The Codex version of the plugin is kept in this repo beside the Claude Code one and not in a sister project, because the two tools' plugins have nearly the same shape and two repos would drift apart.
+- The Codex version of the plugin is kept in this repo beside the Claude Code one and not in a sister project, because the two tools' plugins have nearly the same shape and two repos would drift apart. Codex writes the Codex version's files and Claude writes the Claude Code version's, and neither edits the other's, because each tool's models respond to wording differently and a port is only proven by the tool that runs it.
 - The author name is its-coughfee.
 - The README's opening, the plugin's description and the GitHub description all say what Lelebet is for, in the same words: it keeps a project's documentation trustworthy so the user can keep planning while they build, for intentional builders. They don't lead with the word "queue", because the queue is the author's own invention and a reader would have to guess what it means.
 - The README explains the name with one sentence about the author's childhood in Solomon Islands and a Pijin example sentence, then the parts, the habits and the install steps.
