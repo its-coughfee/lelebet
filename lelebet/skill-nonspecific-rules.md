@@ -11,6 +11,7 @@ These rules come from the Lelebet plugin and apply for the whole session. Lelebe
 - An item's long detail, such as a plan or a walkthrough, goes in a file in `queue-attachments/`, and so does any file kept for an item. The item says where the file is. What stays in the item is whatever is needed to order the queue and see what depends on what without opening the file. "The new ordering system will be connected to Stripe" stays for that reason.
 - Every file in `queue-attachments/` has a queue item that points to it. Create the folder when it is first needed. Where the project uses git, git always ignores it.
 - A check is something to confirm before it can be relied on. Before queueing a check, look for the cheapest way to do it yourself, such as starting a new session in a made-up project, running an app to see what it does, or testing on the user's phone over a cable. Queue it only when it needs the user: their eyes on a screen, their own accounts or a device you can't reach. A queued check says in one line what would be seen if it works.
+- Queue a check only for something built or changed in this session.
 - Where even the cheapest way is costly, such as a full build, queue the check, and do checks that share a build or a session together.
 - Judge a session you started by its record and the files it leaves, never by its own report.
 - Each check is its own ordinary queue item, and its steps go in `queue-attachments/`. An item that depends on a check goes under "Held" and names the check it waits on.
