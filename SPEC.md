@@ -113,6 +113,7 @@
 - Adopt converts, moves and deletes nothing without the user's yes, and leaves a converted source in place until the user agrees to delete it.
 - Where nothing is found, or the user says no, adopt puts an empty queue, spec, `research/`, `queue-attachments/` and `temp/` in place; this is the one case where a spec is created with nothing in it.
 - When adopt converts a queue, an item's long detail moves as it is into a file in `queue-attachments/` and the item points to it, so converting loses nothing.
+- Where a project doesn't use git, adopt says so and offers to set it up, because the commit rule applies only where git is in use and a user new to git otherwise never learns that no saved steps are being kept.
 - Adopt offers the concise output style once and, on a yes, writes `"outputStyle": "Concise"` to the project's `.claude/settings.local.json`, because replies run longer once a project's rules are loaded; if a style is already set at any level, adopt says nothing.
 - The plugin does not force an output style, because that would override the user's own choice.
 - Adopt finishes by offering once to talk through the project itself, because an empty or freshly converted project is the natural moment to fill the queue and spec.
