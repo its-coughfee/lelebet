@@ -25,7 +25,7 @@ Left alone, Claude keeps adding to a to-do file: new sections, statuses, tags, d
 
 There are five parts.
 
-- **The rules.** Claude is pointed to a short rules file at the start of every session in a project you have adopted. Claude reads the queue before answering, keeps it up to date without being asked, writes a spec line when you make or change a decision, and reads the spec before changing anything it covers. You talk to the queue in ordinary words, such as "queue that" or "what's in the queue?". You can also have an item put in another adopted project's queue by naming the project, and an item can wait on one in another project. The start of a session also lists any folder, document, image or spreadsheet that the map has no line for.
+- **The rules.** Claude is pointed to a short rules file at the start of every session in a project you have adopted. Claude reads the queue before answering, keeps it up to date without being asked, writes a spec line when you make or change a decision, and reads the spec before changing anything it covers. You talk to the queue in ordinary words, such as "queue that" or "what's in the queue?". You can also have an item put in another adopted project's queue by naming the project, and an item can wait on one in another project. The start of a session also lists any folder, document, image or spreadsheet that the map has no line for. Where the project is on GitHub, Claude also checks at the start of a session whether anyone has sent changes you don't have yet, tells you in plain words what they are, and brings them in on your yes.
 - **`/lelebet:adopt`.** Run once to set a project up, whether it is full or empty. Claude hunts for anything that already does the job of the queue, the spec, the research folder or the temp folder, such as a to-do file or a design document, and offers to convert it. Where it finds nothing, it puts an empty one in place. When it is done it offers to talk through the project itself.
 - **`/lelebet:rescan`.** Claude goes back through the conversation and checks it against the queue: work that came up and wasn't written down, finished items still listed, and held items that are no longer held. It also checks the conversation against the spec: decisions you made, and reasons you gave for them, that weren't written down. It then opens the queue and the spec again to confirm each change was really saved.
 - **`/lelebet:close`.** Run at the end of a session. It rescans, updates the spec, the map and the project's `CLAUDE.md`, asks what to do with each file the map has no line for, tidies the queue, offers to clear `temp/`, and offers to push your commits. In a synced folder it also offers to delete heavy folders that tools rebuild, such as `node_modules`.
@@ -39,6 +39,10 @@ Rescan and close never tell you that nothing was missed. Claude can't know what 
 - Run `/lelebet:close` at the end of each session.
 - Let Claude commit a change before you start discussing the next one. Claude offers when a change is finished and commits on your yes. Close doesn't commit, so each change is committed on its own.
 - Ask "what's next?" when you've run out of things to say. Claude queues ideas as you talk and doesn't ask whether to build them, so this is how the next piece of work starts.
+
+## Working with other people
+
+Each person keeps their own queue, which git ignores, and everyone shares the spec and the map. Work that is shared or given to a person goes in the project's GitHub Issues, so a collaborator doesn't need Lelebet or Claude to see it. An item in your queue that waits on someone else's work sits under "Held" and names the issue, and Claude tells you at the start of a session once that issue is closed.
 
 ## Install
 

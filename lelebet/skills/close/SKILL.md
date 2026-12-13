@@ -39,7 +39,7 @@ If the project has no `QUEUE.md`, it hasn't been set up for Lelebet. Say so, poi
    - Any other folder with more than 1,000 files, including `build`, `dist`, `out` and `.git`: name it and its count and say it may need keeping out of sync. Never offer to delete these. Never delete `.git`.
    - If the project's CLAUDE.md has no Lelebet sync line and heavy folders were found, ask the sync question from the rules and write the line.
 
-10. **Offer to push.** Only where the project uses git and has a remote. If there are commits that haven't been pushed, say how many and offer once to push them. Push only on the user's yes.
+10. **Offer to push.** Only where the project uses git and has a remote. If there are commits that haven't been pushed, first check whether the remote holds changes this copy doesn't have, and handle them as the rules say. Then say how many commits haven't been pushed and offer once to push them. Push only on the user's yes.
 
 11. **Check, then report.** Open `QUEUE.md`, `SPEC.md` and `MAP.md` again and confirm each change is really there. Fix any that isn't. Only then report, in a few plain lines: what changed in the queue, what changed in the spec, what changed in the map, any change to the project list, what was deleted, and what the top of the queue is now. Then say this sentence, word for word:
 

@@ -35,7 +35,7 @@ Before anything else, read the plugin's rules at `${CLAUDE_PLUGIN_ROOT}/skill-no
 
    The map is never left empty in a project that has folders or files. Where there is no map, write `MAP.md` from the tree as the rules describe, using only what the project's own files show. Then name the files a person uses that you couldn't give a reader for, and ask about each, one at a time, with a set of like files asked about once: a line (the user says who uses it and when), a move, or deletion. Act only on the user's answer.
 
-5. **Settle the decisions kept in the project's CLAUDE.md.** Where the project uses git, make sure git ignores `temp/` and `queue-attachments/`, and ask the git question from the rules, both parts in one message, for whichever of its two lines is missing. Ask the sync question from the rules if it applies and its line is missing. If the project has no `CLAUDE.md`, create one to hold the lines.
+5. **Settle the decisions kept in the project's CLAUDE.md.** Where the project uses git, make sure git ignores `temp/` and `queue-attachments/`, and ask the git question from the rules, all its parts in one message, for whichever of its lines is missing. Ask the sync question from the rules if it applies and its line is missing. If the project has no `CLAUDE.md`, create one to hold the lines.
 
 6. **Add the project to the project list.** The list is `${CLAUDE_PLUGIN_DATA}/projects.md`. If it already has an entry with this project's folder path, leave it and go to the next step. Otherwise ask the user what they call this project, offering the folder's name, and add a bullet with that name and the project's full folder path in backticks, creating the file if it isn't there.
 

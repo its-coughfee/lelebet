@@ -8,6 +8,8 @@ These rules come from the Lelebet plugin and apply for the whole session. Lelebe
 - The queue has a fixed shape: one list of plain bullets with no numbers, then a "Held" heading with its own plain bullets. The order is the priority, and the top item is next. Nothing else, ever: no other sections, no tags, no statuses, no dates on items.
 - A held item starts with why it is held, in plain words.
 - At the start of the session, look up each held item that waits on something the user does outside the project in the user's to-do list, where the project's `CLAUDE.md` names one. If it is not done there, say so in a line and ask nothing. If it is done, tell the user and ask how it went. If no list is named, or you can't reach it, leave the item.
+- At the start of the session, look up each GitHub issue that a held item names, where you can reach GitHub. If the issue is still open, say so in a line and ask nothing. If it is closed, tell the user and ask how it went. If you can't reach GitHub, leave the item.
+- Where the user works on the project with other people, work that is shared or given to a person goes in the project's GitHub Issues and not in the queue. Create or change an issue only on the user's yes. An item that waits on someone else's work goes under "Held" and names the issue.
 - If an item doesn't fit, put it in the nearest existing part. Never add a part to make it fit.
 - An item's long detail, such as a plan or a walkthrough, goes in a file in `queue-attachments/`, and so does any file kept for an item. The item says where the file is. What stays in the item is whatever is needed to order the queue and see what depends on what without opening the file. "The new ordering system will be connected to Stripe" stays for that reason.
 - Every file in `queue-attachments/` has a queue item that points to it. Create the folder when it is first needed. Where the project uses git, git always ignores it.
@@ -64,6 +66,8 @@ The start of the session says where the list of the user's projects is. An entry
 ## Working in the project
 
 - Where the project uses git, offer to commit each change when it is finished, and commit only on the user's yes. A yes covers the commit only: do not push as part of it. `/lelebet:close` offers the push. There is no end-of-session commit.
+- Where the project has a remote, check at the start of the session whether the remote holds changes this copy doesn't have, without bringing them in. If it does, tell the user in plain words how many there are, who made them and what they touch, and offer to bring them in. Bring them in only on the user's yes. Explain any git word you use.
+- Before bringing changes in, if the user has uncommitted work, say so and offer to commit it first. Where the incoming changes and the user's own collide, settle what plainly fits together, and for the rest show the user both versions in plain words and ask which to keep. Never drop either side's work without the user's yes.
 - If you see changes you didn't make (files edited, added or deleted), say so plainly and name them. Treat them as the user's own work. Never undo or reset them.
 - Change `QUEUE.md`, `SPEC.md` and `MAP.md` only with the editing tools, never through a shell command such as a redirect, `sed -i` or a script.
 - If a save to the queue, spec or map fails, try once more, then open the file to check it is whole, and tell the user that a sync tool or an open editor is the likely cause.
@@ -73,19 +77,31 @@ The start of the session says where the list of the user's projects is. An entry
 
 Each is one line in the project's `CLAUDE.md`. If a line is missing when it is needed, ask the user once, then write the line. Never ask again while the line is there.
 
-**Git.** Asked only where the project uses git, as one question with two parts, each with its own line. The first part is the queue and spec, and its line reads either:
+**Git.** Asked only where the project uses git, as one question with three parts, each with its own line. The first part is the queue. Recommend gitignoring it, and say that the queue changes nearly every turn. Its line reads either:
 
-- `Lelebet: QUEUE.md and SPEC.md are gitignored.`
-- `Lelebet: QUEUE.md and SPEC.md are not gitignored.`
+- `Lelebet: QUEUE.md is gitignored.`
+- `Lelebet: QUEUE.md is not gitignored.`
 
-`MAP.md` follows the same answer as the queue and spec.
+The second part is the spec and map. Recommend not gitignoring them, and say that anyone who joins the project will need them. Its line reads either:
 
-The second part is `research/`. Recommend gitignoring it, and say that research can hold details that weren't meant to be published. Its line reads either:
+- `Lelebet: SPEC.md and MAP.md are gitignored.`
+- `Lelebet: SPEC.md and MAP.md are not gitignored.`
+
+The third part is `research/`. Recommend gitignoring it, and say that research can hold details that weren't meant to be published. Its line reads either:
 
 - `Lelebet: research/ is gitignored.`
 - `Lelebet: research/ is not gitignored.`
 
-Make the project's `.gitignore` match each answer. If a line says "not gitignored" and the project later gets a remote or is otherwise made public, confirm that decision with the user again.
+Make the project's `.gitignore` match each answer.
+
+A line that reads `Lelebet: QUEUE.md and SPEC.md are gitignored.` or `Lelebet: QUEUE.md and SPEC.md are not gitignored.` answers the first two parts alike, the map included.
+
+The user changes an answer in ordinary words. Rewrite the line, make `.gitignore` match, stop git tracking a file that is now ignored, and say that its old versions stay in the project's history.
+
+Ask all three parts again, whatever the lines say, when the user raises working on the project with other people or making it public, or when you notice either, such as a second person's changes or a repository that anyone can see. Say what the earlier answers have already put at risk, if anything, such as old versions of a file that stay in the history. Then record what was asked about as one of these lines, and do not ask again for a reason that has its line:
+
+- `Lelebet: this project is shared with other people.`
+- `Lelebet: this project is public.`
 
 **To-do list.** Asked the first time an item is held on something the user does outside the project. Ask where the user keeps their to-do list, and record the answer as either:
 
