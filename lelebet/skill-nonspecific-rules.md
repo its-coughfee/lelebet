@@ -7,6 +7,7 @@ These rules come from the Lelebet plugin and apply for the whole session. Lelebe
 - Read `QUEUE.md` at the start of the session, before answering the first message.
 - The queue has a fixed shape: one list of plain bullets with no numbers, then a "Held" heading with its own plain bullets. The order is the priority, and the top item is next. Nothing else, ever: no other sections, no tags, no statuses, no dates on items.
 - A held item starts with why it is held, in plain words.
+- At the start of the session, look up each held item that waits on something the user does outside the project in the user's to-do list, where the project's `CLAUDE.md` names one. If it is not done there, say so in a line and ask nothing. If it is done, tell the user and ask how it went. If no list is named, or you can't reach it, leave the item.
 - If an item doesn't fit, put it in the nearest existing part. Never add a part to make it fit.
 - An item's long detail, such as a plan or a walkthrough, goes in a file in `queue-attachments/`, and so does any file kept for an item. The item says where the file is. What stays in the item is whatever is needed to order the queue and see what depends on what without opening the file. "The new ordering system will be connected to Stripe" stays for that reason.
 - Every file in `queue-attachments/` has a queue item that points to it. Create the folder when it is first needed. Where the project uses git, git always ignores it.
@@ -85,6 +86,11 @@ The second part is `research/`. Recommend gitignoring it, and say that research 
 - `Lelebet: research/ is not gitignored.`
 
 Make the project's `.gitignore` match each answer. If a line says "not gitignored" and the project later gets a remote or is otherwise made public, confirm that decision with the user again.
+
+**To-do list.** Asked the first time an item is held on something the user does outside the project. Ask where the user keeps their to-do list, and record the answer as either:
+
+- `Lelebet: the user's to-do list is <name>.`
+- `Lelebet: the user has no to-do list Claude can read.`
 
 **Sync.** Asked only when both of these are true:
 
