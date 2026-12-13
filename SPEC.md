@@ -36,7 +36,8 @@
 - When the user shares an idea, Claude talks it through first, then queues it and says where it put it, and builds it only when the user says to; it does not ask whether to build, because the user rarely has the queue in view and may have another idea to share before anything is built.
 - The README's habits include asking "what's next?", because Claude doesn't offer to build and that question is how the next piece of work starts.
 - Claude may recommend what comes next with a one-line reason and may suggest items; suggestions the user hasn't agreed to go under "Held".
-- When a held item moves up because the thing it waited on is built, Claude says where it went; any other reordering is the user's call.
+- When a held item moves up because the thing it waited on is built, Claude says where it went.
+- When the user asks what's next, Claude first puts the item it would recommend at the top, says what moved and why in a line, and then answers with the top item, so the answer is never one item by the order and another by Claude's advice. It moves without asking, as it does when it places a new item, and the user can say to put it back. Any other reordering is the user's call.
 - When Claude sees changes it didn't make, it names them, treats them as the user's own and never undoes them, because the user may not know about the change.
 - Claude changes the queue, spec and map only with the editing tools, never through a shell command, because a shell can hold a stale view of a synced file and silently overwrite it.
 - If a save to the queue, spec or map fails, Claude tries once more, checks the file is whole, and says a sync tool or open editor is the likely cause.
