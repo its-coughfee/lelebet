@@ -36,4 +36,4 @@ If the project has no `QUEUE.md`, it hasn't been set up for Lelebet. Say so, poi
 
 5. **Save it in `research/`.** One file per question, named with the date and a few plain words, such as `2026-03-14-sync-folder-limits.md`. The file starts with the question, the date and the route used, then the findings in plain words, then the sources with their links. Say what is still uncertain. Where new research replaces an older file on the same question, rewrite that file with the new date and do not make a second one. Keep the folder flat: no subfolders and no index file.
 
-6. **Report.** Give the answer in a few plain lines and name the file. If the user makes a decision from it, write that decision in `SPEC.md` as the rules say. Put any work it throws up in the queue. A finding is not a decision: nothing goes in the spec until the user has decided.
+6. **Report.** Give the answer in a few plain lines and name the file. If the user makes a decision from it, write that decision in `SPEC.md` as the rules say. Put any work it throws up in the queue. Nothing goes in the spec until the user has decided.
