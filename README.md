@@ -1,6 +1,6 @@
 # Lelebet
 
-Lelebet is a very small Claude Code plugin. It keeps three files in your project trustworthy: a queue of upcoming work, a spec of what the project is meant to be, and a map of what each folder and file is for.
+Lelebet is a small Claude Code plugin for intentional builders. It keeps your project's documentation trustworthy, so you can keep planning while you build. It does that with three files: a queue of upcoming work, a spec of what the project is meant to be, and a map of what each folder and file is for.
 
 ## The name
 

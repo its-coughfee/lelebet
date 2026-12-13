@@ -1,7 +1,7 @@
 {
   "name": "lelebet",
-  "version": "0.16.0",
-  "description": "Keeps a project's queue, spec and map trustworthy with one rules file and four commands: adopt, rescan, close and research.",
+  "version": "0.16.1",
+  "description": "Keeps your project's documentation trustworthy, so you can keep planning while you build. One rules file and four commands: adopt, rescan, close and research. For intentional builders.",
   "author": {
     "name": "its-coughfee"
   }
