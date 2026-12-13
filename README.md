@@ -44,6 +44,8 @@ Rescan and close never tell you that nothing was missed. Claude can't know what 
 
 Each person keeps their own queue, which git ignores, and everyone shares the spec and the map. Work that is shared or given to a person goes in the project's GitHub Issues, so a collaborator doesn't need Lelebet or Claude to see it. An item in your queue that waits on someone else's work sits under "Held" and names the issue, and Claude tells you at the start of a session once that issue is closed.
 
+It works best when everyone on the project uses Lelebet, because the spec and the map stay true only if every session keeps them. A collaborator without it can still read them, but nothing reminds their Claude to follow the spec or add to it.
+
 ## Install
 
 In Claude Code, add the marketplace:
