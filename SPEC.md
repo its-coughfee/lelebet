@@ -117,6 +117,7 @@
 - When adopt converts a queue, an item's long detail moves as it is into a file in `queue-attachments/` and the item points to it, so converting loses nothing.
 - Adopt offers the concise output style once and, on a yes, writes `"outputStyle": "Concise"` to the project's `.claude/settings.local.json`, because replies run longer once a project's rules are loaded; if a style is already set at any level, adopt says nothing.
 - The plugin does not force an output style, because that would override the user's own choice.
+- Codex adopt skips the concise-replies offer, because a matching per-project setting has not been established.
 - Adopt finishes by offering once to talk through the project itself, because an empty or freshly converted project is the natural moment to fill the queue and spec.
 
 ## Rescan
@@ -133,7 +134,7 @@
 ## Close
 
 - Close runs the rescan first, which covers the queue and the spec, then looks at what changed, creates the spec where there is none, updates the map and the project's CLAUDE.md, and makes the final queue moves, so a new session can start from the queue, spec and map alone.
-- Close does not commit and does not write a log; commits happen per change.
+- Commits happen per change, so close names uncommitted work and leaves it for the user's yes.
 - Claude offers to commit each finished change and commits only on the user's yes, because the user might not have finished the thought and an early commit is an unnecessary one.
 - When the user says yes to a commit, Claude also looks back over the conversation since the last commit for the same things rescan looks for, and makes those queue and spec changes in the same turn, because a user may clear the session straight after a commit without running close, and the rescan is the one part of close that can't be done later.
 - A yes to a commit offer covers the commit only; where the project has a remote, close offers once to push the unpushed commits, so publishing is asked about once a session and not after every change.
@@ -189,7 +190,7 @@
 - Product means what Lelebet does in a user's project; process means how this project writes and publishes the plugin's files. Every section above this one is product, and this section and "Packaging" are process, so a rule for writing the plugin isn't read as something Lelebet does for users.
 - The rules file and the skills give the reason for a rule only where the rule slips without it, and a reason counts in any wording ("because", "so", "to ensure", "in case"); the reasons for decisions are kept here in the spec. This is process only: the spec Lelebet keeps in a user's project has a "because" on its lines.
 - A rule in the shipped files is written as a present-tense fact about the project, main clause first, and not as an order to Claude, because a rule stated as what is so needs no second sentence to add force.
-- A rule says what is done. A negative statement stays only where `slips.md` has a slip against it or lists the wording as allowed, because a negative is usually an echo stacked after a rule that was already complete, and a rule that can only be said as what not to do hasn't been worked out. The user allows a negative where it is the shortest clear boundary on what Claude may write, delete, follow or assure, because a positive rewording of such a boundary runs longer and says less.
+- A rule says what is done. A negative statement stays only where `slips.md` has a slip against it or lists the wording as allowed, because a negative is usually an echo stacked after a rule that was already complete, and a rule that can only be said as what not to do hasn't been worked out. The user allows a negative where it is the shortest clear boundary on what Claude may delete, follow or assure, because a positive rewording of such a boundary runs longer and says less. Such a negative guards against something Claude does by habit; one that only says a retired feature is absent is taken out.
 - A new rule is written as a change to a rule already there wherever one exists, and stands alone only when it can't be, because a freestanding rule competes for attention with every other rule and an amendment adds nothing to compete.
 - Shortening the shipped files starts with deleting repeats and giving each statement one owner, and rewording comes after, because a repeat costs words in every session and rewording alone saves few.
 - The rules for writing rules are a few lines in this project's `CLAUDE.md` and not a file of their own, because nothing announces the moment a rule is being written, so they are followed only where they are always in view, and a separate file of them grows.
@@ -208,6 +209,7 @@
 
 - The plugin lives in the `lelebet` folder and is installed from this folder through a local marketplace file.
 - The Codex version of the plugin is kept in this repo beside the Claude Code one and not in a sister project, because the two tools' plugins have nearly the same shape and two repos would drift apart. Codex writes the Codex version's files and Claude writes the Claude Code version's, and neither edits the other's, because each tool's models respond to wording differently and a port is only proven by the tool that runs it.
+- The Codex plugin lives in `lelebet-codex/` and has its own shipped instructions and private development slip record.
 - The author name is its-coughfee.
 - The README's opening, the plugin's description and the GitHub description all say what Lelebet is for, in the same words: it keeps a project's documentation trustworthy so the user can keep planning while they build, for intentional builders. They don't lead with the word "queue", because the queue is the author's own invention and a reader would have to guess what it means.
 - The README explains the name with one sentence about the author's childhood in Solomon Islands and a Pijin example sentence, then the parts, the habits and the install steps.
