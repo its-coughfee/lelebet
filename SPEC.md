@@ -9,12 +9,12 @@
 - There is no process skill, plan skill, build skill or logging, because those are where a workflow gets heavy.
 - Nothing in it needs Python or any other installed runtime, so anyone who can run Claude Code can run it; a shell script is allowed, because the hook already runs in a shell.
 - In each project Lelebet keeps `QUEUE.md`, `SPEC.md`, `MAP.md`, `research/`, `queue-attachments/` and `temp/` at the top of the project folder.
-- The list of the user's projects and where each lives is one file in the plugin's data folder (`${CLAUDE_PLUGIN_DATA}`), so there is one list for all projects, it stays out of every project and every repo, and it survives plugin updates.
+- Claude Code and Codex share one project list at `~/.lelebet/projects.md` in the user's home folder, outside both plugins and every repository, because both tools need the same project names and paths and the list survives plugin updates.
 - An entry in that list is one bullet holding the project's name and its full folder path, and nothing else, because whether a project is adopted shows from its `QUEUE.md`. The name is what the user calls the project, which need not be the folder's name.
 - Adopt writes the project's entry, asking the user what they call the project. Rescan and close each check that the project they are run in has an entry with the right path, and add or correct it, so a moved folder's entry is fixed without a command of its own.
 - When Claude follows an entry and finds no `QUEUE.md` there, it tells the user and asks where the project went.
 - The user renames or removes an entry in ordinary words.
-- The session-start hook prints where the list is, on a line of its own, and adopt, rescan and close name the path in their own text, because Claude Code fills in the data folder's path in a hook command and in a skill but not in the rules file, which Claude reads as an ordinary file.
+- Each session-start hook prints the shared list's path on a line of its own, and adopt, rescan and close use that same path.
 - Lelebet is written for any user, not only its author, and research is part of it and not a separate plugin, so there is one thing to install.
 
 ## The rules file and hook
@@ -161,6 +161,8 @@
 
 ## Decisions recorded in a project's CLAUDE.md
 
+- Claude Code and Codex both read and write the project's Lelebet answer lines in its `CLAUDE.md`, because one shared answer keeps the two tools from asking the same question again. Codex's working instructions live in `AGENTS.md`.
+
 - Whether the queue is gitignored, and whether the spec and map are, are the user's decisions, asked as the first two parts of one question and each recorded as its own line in the project's CLAUDE.md, because the queue changes nearly every turn and the spec and map are what a collaborator needs.
 - Where a project doesn't use git, Claude says so and offers once to set it up, at adopt or at the first finished change, whichever comes first, because the commit rule applies only where git is in use and a user new to git otherwise never learns that no saved steps are being kept. The offer at the first finished change is there for a project adopted before the offer existed. The commit rule in the rules file points to the offer, because a session that finishes a change reads the commit rule and would otherwise stop at finding no git.
 - A no to that offer is recorded as a line in the project's `CLAUDE.md`, like every other one-time answer, so the offer doesn't come back.
@@ -203,6 +205,7 @@
 - The reasons check is a read-through by Claude and not a word search, because a reason can be written without any telltale word.
 - The pre-push skill never says the repo is safe to push, because one read can miss something.
 - In this project's queue, an item that only one tool should do says so in its own words, such as "Codex writes it", and each tool passes over an item that names the other, so work is assigned without a tag or a part of its own. This is process only: in a user's project either tool does whatever is next.
+- The author reads the shipped files through by hand, keeping their place in `reading-list.md`, a gitignored list of the files' sections with a tick box each, because they want to find their place again without asking Claude.
 - A post about Lelebet for the Discord server is queued from this project, in the Coughfee Sippers project's queue, and says whether the author or the bot makes it, because the session here has the context the post needs.
 
 ## Packaging
