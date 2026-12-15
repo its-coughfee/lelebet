@@ -220,5 +220,5 @@
 - The README explains the name with one sentence about the author's childhood in Solomon Islands and a Pijin example sentence, then the parts, the habits and the install steps.
 - The README and this spec do not name the workflow Lelebet is cut down from, because that repo is private and a reader couldn't open it; they say only that Lelebet is cut down from a heavier workflow.
 - Committed files keep names, emails and full machine paths out, and commits are authored as its-coughfee with the account's GitHub noreply address in its its-coughfee form, set in this repo's own git settings, because the repo is public and the machine's global settings carry another name.
-- The folder is a public GitHub repo, `its-coughfee/lelebet`, with this project's own `SPEC.md` and `MAP.md` committed, and its `CLAUDE.md`, `QUEUE.md`, `slips.md`, `.claude/`, `research/`, `queue-attachments/` and `temp/` gitignored.
+- The folder is a public GitHub repo, `its-coughfee/lelebet`, with this project's own `SPEC.md` and `MAP.md` committed, and its root `AGENTS.md`, `CLAUDE.md`, `QUEUE.md`, `slips.md`, `.claude/`, `research/`, `queue-attachments/` and `temp/` gitignored.
 - The repo is under the MIT licence, with its-coughfee named as the copyright holder, so other people have permission to use, change and share the plugin.
