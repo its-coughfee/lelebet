@@ -1,0 +1,39 @@
+---
+name: close
+description: End the session. Rescans the conversation for the queue and the spec, updates the map and the project's AGENTS.md, offers to clear temp files and heavy folders, and offers to push.
+---
+
+# Close
+
+Leave the project so a new session can start from the queue, spec and map alone. The Lelebet rules given at the start of the session still apply. Do the steps in order. Commit approval stays with finished changes. Close updates the project files and project list.
+
+If `QUEUE.md` is missing, tell the user the project still needs `$lelebet:adopt` and stop.
+
+1. **Rescan.** Read the “What to look for” checklist in `../rescan/SKILL.md` relative to this installed skill. Apply it to the whole conversation still visible. Make the queue and spec changes in their fixed shapes. When the spec is missing, carry its findings to step 3.
+
+2. **Look at what changed in the session.** Use the conversation and, where the project uses git, the commits and uncommitted changes. Handle changes you didn't make as the rules say. If work is uncommitted, say so in one line and leave it for the user's yes.
+
+3. **Create the spec where there is none.** If there is no `SPEC.md`, create it straight away, from what is already settled: decisions written in the project's own files (such as `AGENTS.md` and the README) and the decisions and reasons step 1 found. Every line comes from what is written down or was said, and the file is created once something is settled. When you create it, tell the user in a line or two that Lelebet keeps a spec and what it is for. If the spec exists, leave it as step 1 left it.
+
+4. **Update the project's AGENTS.md** where a fact about how to work in the project has changed. Change only that fact.
+
+5. **Update the map.** If there is no `MAP.md`, write one from the tree as the rules describe, using only what the project's own files show. Otherwise, where the session added, renamed or removed a folder or a file a person uses, correct its line. Then run the installed plugin’s map checker from the project folder, using `../../hooks/check-map.ps1` from this skill on Windows or `sh` with `../../hooks/check-map.sh` on other systems, which lists the paths no map line covers, and ask about each, one at a time: a line (which needs who uses it and when), a move to the folder the map says, or deletion. Act only on the user's answer. A no leaves the path alone, and it is listed again next session.
+
+6. **Check the project list.** Open the shared project list from the Lelebet rules. If an entry has this project's folder path, leave the list alone. Otherwise look for an entry whose folder no longer holds a `QUEUE.md`, ask the user whether that entry is this project, and on a yes correct its path. If there is no such entry, or the user says no, ask what they call this project and add a bullet with that name and the project's full folder path in backticks, creating the file if it isn't there.
+
+7. **Make the final queue moves.** Put the queue in the state a new session should find it. Fix any item that points at a file that has since been renamed or moved. Then list what is in `queue-attachments/`. For each file that no queue item points to: where you can see that its item was finished, delete it straight away. Where you can't tell, name it and ask whether it needs a queue item or can be deleted, and delete it only on the user's yes.
+
+8. **Offer to clear `temp/`.** If `temp/` holds anything, list each file with its date and offer once to clear it. Delete only on the user's yes. If the user edited a file in there, say so by name and delete it only if they say yes to that file.
+
+9. **Sync cleanup.** Only when the project is synced, as the rules define it. Otherwise skip this step.
+   - The heavy folders the rules list by name, which tools rebuild on their own. For each one found, name it, say how many files it holds, and say what rebuilds it (for example `npm install` for `node_modules`). Delete it only on the user's yes.
+   - Any other folder with more than 1,000 files, including `build`, `dist`, `out` and `.git`: name it and its count and say it may need keeping out of sync. These always stay, including `.git`.
+   - Where heavy folders were found, apply the sync rule using the answer in the project's `CLAUDE.md`.
+
+10. **Offer to push.** Only where the project uses git and has a remote. If there are commits that haven't been pushed, first check whether the remote holds changes this copy doesn't have, and handle them as the rules say. Then say how many commits haven't been pushed and offer once to push them. Push only on the user's yes.
+
+11. **Check, then report.** Open `QUEUE.md`, `SPEC.md` and `MAP.md` again and confirm each change is really there. Fix any that isn't. Only then report, in a few plain lines: what changed in the queue, what changed in the spec, what changed in the map, any change to the project list, what was deleted, and what the top of the queue is now. Then say this sentence, word for word:
+
+   "I can't tell whether any of our earlier conversation has dropped out of view, so this is what I could still see rather than a guarantee I've caught everything."
+
+Never say or suggest that nothing was missed.

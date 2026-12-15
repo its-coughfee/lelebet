@@ -3,7 +3,7 @@
 ## What it is
 
 - Lelebet is a very simple Claude Code plugin that keeps a project's queue, spec and map trustworthy, because Claude otherwise keeps adding sections, statuses and categories until the queue is hard to read and trust, and keeps making files nobody uses.
-- It is a heavier workflow cut down to one rules file, one session-start hook with one shell script, and four commands: adopt, rescan, close and research.
+- It is a heavier workflow cut down to one rules file, one session-start hook and four commands: adopt, rescan, close and research.
 - The name is Lelebet, Solomon Islands Pijin for "a little bit", because it suits how simple the setup is.
 - The rules live in the plugin and not in each project's CLAUDE.md, because a copy per project is what the plugin replaces.
 - There is no process skill, plan skill, build skill or logging, because those are where a workflow gets heavy.
@@ -28,7 +28,7 @@
 - Rescan and close stop and point to adopt in a project with no `QUEUE.md`, and adopt reads the rules file itself, because an unadopted project wasn't pointed to the rules.
 - The rules file is short, because it is read in every session.
 - The map check's list is cut off at about 1,200 characters with a count of the rest, so the hook's output stays far under the size Claude Code cuts at.
-- The same hook runs `hooks/check-map.sh` after those lines, which lists the paths no map line covers.
+- The same hook runs `hooks/check-map.sh` after those lines and uses `hooks/check-map.ps1` on Codex for Windows, because Windows does not always have a Unix shell. Both scripts list the paths no map line covers.
 - Claude reads the queue at the start of the session, before answering the first message.
 - Claude reads the whole queue again before it adds an item or says something isn't in it, because another session, or another tool the user runs in the same project, can change the queue after the one read at the start.
 - A project has one queue however many tools work in it, because the queue is the user's list of upcoming work and two lists would leave the order between them in the user's head.
@@ -188,6 +188,8 @@
 - `temp/` is for files brought in, read once and thrown away, and git ignores it where the project uses git.
 
 ## Process: how this project writes the plugin
+
+- A change to either Codex map-check script is checked against the same sample projects on both scripts, because the Windows and Unix versions need to agree on which paths they list and when they stay silent. The cases include an unadopted project, Git-ignored paths, and missing map entries.
 
 - Product means what Lelebet does in a user's project; process means how this project writes and publishes the plugin's files. Every section above this one is product, and this section and "Packaging" are process, so a rule for writing the plugin isn't read as something Lelebet does for users.
 - The rules file and the skills give the reason for a rule only where the rule slips without it, and a reason counts in any wording ("because", "so", "to ensure", "in case"); the reasons for decisions are kept here in the spec. This is process only: the spec Lelebet keeps in a user's project has a "because" on its lines.
