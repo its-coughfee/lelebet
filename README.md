@@ -60,7 +60,7 @@ Then install the plugin:
 /plugin install lelebet@lelebet
 ```
 
-That turns Lelebet on for all your projects, but it does nothing in a project until you run `/lelebet:adopt` there. The rules load only where there is a `QUEUE.md`.
+That turns Lelebet on for all your projects, but it does nothing in a project until you run `/lelebet:adopt` there. The rules load only where there is a `QUEUE.md` and adopt's question about git has been answered. Where a project has a `QUEUE.md` but was never fully set up, Claude says what is missing and points you to adopt.
 
 To stop using it in a project, delete or rename that project's `QUEUE.md`. To switch the plugin off there completely, so its commands disappear as well, add this to the project's `.claude/settings.local.json`:
 

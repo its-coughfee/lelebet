@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Leave the project so a new session can start from the queue, spec and map alone. The Lelebet rules given at the start of the session still apply. Do the steps in order.
 
-If the project has no `QUEUE.md`, it hasn't been set up for Lelebet. Say so, point the user to `/lelebet:adopt`, and stop.
+If the project has no `QUEUE.md`, or its `CLAUDE.md` has no line starting `Lelebet: QUEUE.md` or `Lelebet: this project does not use git`, it hasn't been fully set up for Lelebet. Say so, name what is missing, point the user to `/lelebet:adopt`, and stop.
 
 1. **Rescan.** Go back through the whole conversation you can still see. Look for six things:
    - Work that came up, isn't being done now, and isn't in the queue.

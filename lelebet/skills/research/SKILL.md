@@ -8,7 +8,7 @@ description: Research a question for the project. Checks the project's research 
 
 Answer a research question for the project. The Lelebet rules given at the start of the session still apply. Do the steps in order.
 
-If the project has no `QUEUE.md`, it hasn't been set up for Lelebet. Say so, point the user to `/lelebet:adopt`, and stop.
+If the project has no `QUEUE.md`, or its `CLAUDE.md` has no line starting `Lelebet: QUEUE.md` or `Lelebet: this project does not use git`, it hasn't been fully set up for Lelebet. Say so, name what is missing, point the user to `/lelebet:adopt`, and stop.
 
 1. **Look in `research/` first.** Read the files that could bear on the question. Then say which of these is true:
    - The answer is there and still looks current. Answer from the file, name the file and its date, and stop.

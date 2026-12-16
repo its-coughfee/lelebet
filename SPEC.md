@@ -10,7 +10,7 @@
 - Nothing in it needs Python or any other installed runtime, so anyone who can run Claude Code can run it; a shell script is allowed, because the hook already runs in a shell.
 - In each project Lelebet keeps `QUEUE.md`, `SPEC.md`, `MAP.md`, `research/`, `queue-attachments/` and `temp/` at the top of the project folder.
 - The project list is at `~/.lelebet/projects.md` in the user's home folder, outside the plugin and every repository, because there it survives plugin updates and any other tool the user runs can read it.
-- An entry in that list is one bullet holding the project's name and its full folder path, and nothing else, because whether a project is adopted shows from its `QUEUE.md`. The name is what the user calls the project, which need not be the folder's name.
+- An entry in that list is one bullet holding the project's name and its full folder path, and nothing else, because whether a project is adopted shows from its own files. The name is what the user calls the project, which need not be the folder's name.
 - Adopt writes the project's entry, asking the user what they call the project. Rescan and close each check that the project they are run in has an entry with the right path, and add or correct it, so a moved folder's entry is fixed without a command of its own.
 - When Claude follows an entry and finds no `QUEUE.md` there, it tells the user and asks where the project went.
 - The user renames or removes an entry in ordinary words.
@@ -23,9 +23,11 @@
 - A session-start hook tells Claude, at the start of every session in an adopted project, to read `skill-nonspecific-rules.md` before answering the first message, and gives the file's path, because a skill only applies when its command is run and these rules apply all session.
 - The hook points to the rules file and does not print it, because Claude Code cuts a hook's output past 10,000 characters to a short preview without a warning, and a printed rules file would have no room to grow.
 - A session whose permission mode is set to ask is asked to allow the read of the rules file at its start, and this is left as it is, because nearly all users run in auto mode and the other ways cost every user something.
-- The hook points to the rules only where the project has a `QUEUE.md`, so Lelebet can be installed for every project, costs nothing in one that hasn't been adopted, and adopt is the one way in.
+- A project counts as adopted when it has a `QUEUE.md` and its `CLAUDE.md` holds a git answer, meaning the line saying whether the queue is gitignored or the line saying the project doesn't use git, because adopt always settles that answer, other workflows also keep a `QUEUE.md`, and a project never asked the git question can publish its queue and spec unasked.
+- Where a project has a `QUEUE.md` and no git answer, the hook names what is missing and points to adopt, and the rules aren't given, so a half-finished setup is seen at the start of a session.
+- The hook points to the rules only in an adopted project, so Lelebet can be installed for every project, costs nothing in one that hasn't been adopted, and adopt is the one way in.
 - A user stops Lelebet in a project by removing its `QUEUE.md`, or switches the plugin off there with `"lelebet@lelebet": false` in the project's settings.
-- Rescan and close stop and point to adopt in a project with no `QUEUE.md`, and adopt reads the rules file itself, because an unadopted project wasn't pointed to the rules.
+- Rescan, close and research stop in a project that isn't adopted, name what is missing and point to adopt, and adopt reads the rules file itself, because an unadopted project wasn't pointed to the rules.
 - The rules file is short, because it is read in every session.
 - The map check's list is cut off at about 1,200 characters with a count of the rest, so the hook's output stays far under the size Claude Code cuts at.
 - The same hook runs `hooks/check-map.sh` after those lines, which lists the paths no map line covers.

@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "if [ -f \"${CLAUDE_PROJECT_DIR:-.}/QUEUE.md\" ]; then printf 'Lelebet: this project is adopted. Before answering the first message, read the Lelebet rules at %s and follow them for the whole session.\\n' \"${CLAUDE_PLUGIN_ROOT}/skill-nonspecific-rules.md\"; printf 'Lelebet: the project list is at %s\\n' \"${USERPROFILE:-$HOME}/.lelebet/projects.md\"; bash \"${CLAUDE_PLUGIN_ROOT}/hooks/check-map.sh\"; fi"
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh\""
           }
         ]
       }
