@@ -1,8 +1,0 @@
-{
-  "name": "lelebet",
-  "version": "0.1.5",
-  "description": "Keeps your project's documentation trustworthy, so you can keep planning while you build. For intentional builders.",
-  "author": { "name": "its-coughfee" },
-  "skills": "./skills/",
-  "hooks": "./hooks/hooks.json"
-}

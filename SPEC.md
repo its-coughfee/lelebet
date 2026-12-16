@@ -9,7 +9,7 @@
 - There is no process skill, plan skill, build skill or logging, because those are where a workflow gets heavy.
 - Nothing in it needs Python or any other installed runtime, so anyone who can run Claude Code can run it; a shell script is allowed, because the hook already runs in a shell.
 - In each project Lelebet keeps `QUEUE.md`, `SPEC.md`, `MAP.md`, `research/`, `queue-attachments/` and `temp/` at the top of the project folder.
-- Claude Code and Codex share one project list at `~/.lelebet/projects.md` in the user's home folder, outside both plugins and every repository, because both tools need the same project names and paths and the list survives plugin updates.
+- The project list is at `~/.lelebet/projects.md` in the user's home folder, outside the plugin and every repository, because there it survives plugin updates and any other tool the user runs can read it.
 - An entry in that list is one bullet holding the project's name and its full folder path, and nothing else, because whether a project is adopted shows from its `QUEUE.md`. The name is what the user calls the project, which need not be the folder's name.
 - Adopt writes the project's entry, asking the user what they call the project. Rescan and close each check that the project they are run in has an entry with the right path, and add or correct it, so a moved folder's entry is fixed without a command of its own.
 - When Claude follows an entry and finds no `QUEUE.md` there, it tells the user and asks where the project went.
@@ -28,7 +28,7 @@
 - Rescan and close stop and point to adopt in a project with no `QUEUE.md`, and adopt reads the rules file itself, because an unadopted project wasn't pointed to the rules.
 - The rules file is short, because it is read in every session.
 - The map check's list is cut off at about 1,200 characters with a count of the rest, so the hook's output stays far under the size Claude Code cuts at.
-- The same hook runs `hooks/check-map.sh` after those lines and uses `hooks/check-map.ps1` on Codex for Windows, because Windows does not always have a Unix shell. Both scripts list the paths no map line covers.
+- The same hook runs `hooks/check-map.sh` after those lines, which lists the paths no map line covers.
 - Claude reads the queue at the start of the session, before answering the first message.
 - Claude reads the whole queue again before it adds an item or says something isn't in it, because another session, or another tool the user runs in the same project, can change the queue after the one read at the start.
 - A project has one queue however many tools work in it, because the queue is the user's list of upcoming work and two lists would leave the order between them in the user's head.
@@ -117,7 +117,6 @@
 - When adopt converts a queue, an item's long detail moves as it is into a file in `queue-attachments/` and the item points to it, so converting loses nothing.
 - Adopt offers the concise output style once and, on a yes, writes `"outputStyle": "Concise"` to the project's `.claude/settings.local.json`, because replies run longer once a project's rules are loaded; if a style is already set at any level, adopt says nothing.
 - The plugin does not force an output style, because that would override the user's own choice.
-- Codex adopt skips the concise-replies offer, because a matching per-project setting has not been established.
 - Adopt finishes by offering once to talk through the project itself, because an empty or freshly converted project is the natural moment to fill the queue and spec.
 
 ## Rescan
@@ -161,8 +160,6 @@
 
 ## Decisions recorded in a project's CLAUDE.md
 
-- Claude Code and Codex both read and write the project's Lelebet answer lines in its `CLAUDE.md`, because one shared answer keeps the two tools from asking the same question again. Codex's working instructions live in `AGENTS.md`.
-
 - Whether the queue is gitignored, and whether the spec and map are, are the user's decisions, asked as the first two parts of one question and each recorded as its own line in the project's CLAUDE.md, because the queue changes nearly every turn and the spec and map are what a collaborator needs.
 - Where a project doesn't use git, Claude says so and offers once to set it up, at adopt or at the first finished change, whichever comes first, because the commit rule applies only where git is in use and a user new to git otherwise never learns that no saved steps are being kept. The offer at the first finished change is there for a project adopted before the offer existed. The commit rule in the rules file points to the offer, because a session that finishes a change reads the commit rule and would otherwise stop at finding no git.
 - A no to that offer is recorded as a line in the project's `CLAUDE.md`, like every other one-time answer, so the offer doesn't come back.
@@ -189,8 +186,6 @@
 
 ## Process: how this project writes the plugin
 
-- A change to either Codex map-check script is checked against the same sample projects on both scripts, because the Windows and Unix versions need to agree on which paths they list and when they stay silent. The cases include an unadopted project, Git-ignored paths, and missing map entries.
-
 - Product means what Lelebet does in a user's project; process means how this project writes and publishes the plugin's files. Every section above this one is product, and this section and "Packaging" are process, so a rule for writing the plugin isn't read as something Lelebet does for users.
 - The rules file and the skills give the reason for a rule only where the rule slips without it, and a reason counts in any wording ("because", "so", "to ensure", "in case"); the reasons for decisions are kept here in the spec. This is process only: the spec Lelebet keeps in a user's project has a "because" on its lines.
 - A rule in the shipped files is written as a present-tense fact about the project, main clause first, and not as an order to Claude, because a rule stated as what is so needs no second sentence to add force.
@@ -206,19 +201,17 @@
 - The pre-push skill also reads the shipped files for negative statements and for rules written as orders, and reports each with a suggested wording as a present-tense statement of what is done; it rewrites none itself, because a reworded rule can change what the rule means.
 - The reasons check is a read-through by Claude and not a word search, because a reason can be written without any telltale word.
 - The pre-push skill never says the repo is safe to push, because one read can miss something.
-- In this project's queue, an item that only one tool should do says so in its own words, such as "Codex writes it", and each tool passes over an item that names the other, so work is assigned without a tag or a part of its own. This is process only: in a user's project either tool does whatever is next.
 - The author reads the shipped files through by hand, keeping their place in `reading-list.md`, a gitignored list of the files' sections with a tick box each, because they want to find their place again without asking Claude.
 - A post about Lelebet for the Discord server is queued from this project, in the Coughfee Sippers project's queue, and says whether the author or the bot makes it, because the session here has the context the post needs.
 
 ## Packaging
 
 - The plugin lives in the `lelebet` folder and is installed from this folder through a local marketplace file.
-- The Codex version of the plugin is kept in this repo beside the Claude Code one and not in a sister project, because the two tools' plugins have nearly the same shape and two repos would drift apart. Codex writes the Codex version's files and Claude writes the Claude Code version's, and neither edits the other's, because each tool's models respond to wording differently and a port is only proven by the tool that runs it.
-- The Codex plugin lives in `lelebet-codex/` and has its own shipped instructions and private development slip record.
+- Only the Claude Code version is maintained in this repo, because Lelebet assumes a model that already carries the conversation, makes offers and asks questions, and rules to make up for a model that doesn't would make it grow. A port to another tool lives outside the repo and belongs to whoever makes it.
 - The author name is its-coughfee.
 - The README's opening, the plugin's description and the GitHub description all say what Lelebet is for, in the same words: it keeps a project's documentation trustworthy so the user can keep planning while they build, for intentional builders. They don't lead with the word "queue", because the queue is the author's own invention and a reader would have to guess what it means.
 - The README explains the name with one sentence about the author's childhood in Solomon Islands and a Pijin example sentence, then the parts, the habits and the install steps.
 - The README and this spec do not name the workflow Lelebet is cut down from, because that repo is private and a reader couldn't open it; they say only that Lelebet is cut down from a heavier workflow.
 - Committed files keep names, emails and full machine paths out, and commits are authored as its-coughfee with the account's GitHub noreply address in its its-coughfee form, set in this repo's own git settings, because the repo is public and the machine's global settings carry another name.
-- The folder is a public GitHub repo, `its-coughfee/lelebet`, with this project's own `SPEC.md` and `MAP.md` committed, and its root `AGENTS.md`, `CLAUDE.md`, `QUEUE.md`, `slips.md`, `.claude/`, `research/`, `queue-attachments/` and `temp/` gitignored.
+- The folder is a public GitHub repo, `its-coughfee/lelebet`, with this project's own `SPEC.md` and `MAP.md` committed, and its `CLAUDE.md`, `QUEUE.md`, `slips.md`, `.claude/`, `research/`, `queue-attachments/` and `temp/` gitignored.
 - The repo is under the MIT licence, with its-coughfee named as the copyright holder, so other people have permission to use, change and share the plugin.
