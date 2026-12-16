@@ -14,7 +14,7 @@
 - Adopt writes the project's entry, asking the user what they call the project. Rescan and close each check that the project they are run in has an entry with the right path, and add or correct it, so a moved folder's entry is fixed without a command of its own.
 - When Claude follows an entry and finds no `QUEUE.md` there, it tells the user and asks where the project went.
 - The user renames or removes an entry in ordinary words.
-- Each session-start hook prints the shared list's path on a line of its own, and adopt, rescan and close use that same path.
+- The session-start hook prints the list's path on a line of its own, and adopt, rescan and close use that same path.
 - Lelebet is written for any user, not only its author, and research is part of it and not a separate plugin, so there is one thing to install.
 
 ## The rules file and hook
