@@ -1,6 +1,6 @@
 {
   "name": "lelebet",
-  "version": "0.21.0",
+  "version": "0.21.1",
   "description": "Keeps your project's documentation trustworthy, so you can keep planning while you build. One rules file and four commands: adopt, rescan, close and research. For intentional builders.",
   "author": {
     "name": "its-coughfee"

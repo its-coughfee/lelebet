@@ -209,7 +209,7 @@
 ## Packaging
 
 - The plugin lives in the `lelebet` folder and is installed from this folder through a local marketplace file.
-- Only the Claude Code version is maintained in this repo, because Lelebet assumes a model that already carries the conversation, makes offers and asks questions, and rules to make up for a model that doesn't would make it grow. A port to another tool lives outside the repo and belongs to whoever makes it.
+- Only the Claude Code version is maintained in this repo, because the author can't test a port to a tool they don't find usable, and because Lelebet assumes a model that already carries the conversation, makes offers and asks questions, and rules to make up for a model that doesn't would make it grow. A port to another tool lives outside the repo and belongs to whoever makes it.
 - The author name is its-coughfee.
 - The README's opening, the plugin's description and the GitHub description all say what Lelebet is for, in the same words: it keeps a project's documentation trustworthy so the user can keep planning while they build, for intentional builders. They don't lead with the word "queue", because the queue is the author's own invention and a reader would have to guess what it means.
 - The README explains the name with one sentence about the author's childhood in Solomon Islands and a Pijin example sentence, then the parts, the habits and the install steps.
