@@ -1,16 +1,16 @@
 ---
 name: rescan
-description: Look back over the whole conversation for work that never reached the queue and decisions that never reached the spec. Run before /compact.
+description: Look back over the conversation for work that never reached the queue and decisions that never reached the spec. Run before /compact.
 disable-model-invocation: true
 ---
 
 # Rescan
 
-Look back over the whole conversation for work that never reached `QUEUE.md` and decisions that never reached `SPEC.md`. The Lelebet rules given at the start of the session still apply, above all the queue's fixed shape. Do the steps in order.
+Look back over the conversation for work that never reached `QUEUE.md` and decisions that never reached `SPEC.md`. The Lelebet rules given at the start of the session still apply, above all the queue's fixed shape. Do the steps in order.
 
 If the project has no `QUEUE.md`, or its `CLAUDE.md` holds neither `Lelebet: QUEUE.md` nor `Lelebet: this project does not use git` anywhere in it, it hasn't been fully set up for Lelebet. Say so, name what is missing, point the user to `/lelebet:adopt`, and stop.
 
-1. Go back through the whole conversation you can still see. Look for the six things under "What to look for" below.
+1. Go back through the conversation, as far as "What to look for" below says, and look for the six things listed there.
 2. Make the queue changes to `QUEUE.md`, inside the fixed shape, and the spec changes to `SPEC.md` as the rules say.
 3. Open `QUEUE.md` and `SPEC.md` again and confirm each change is really there. Fix any that isn't. If a save fails, follow the failed-save rule.
 4. Open the project list at `~/.lelebet/projects.md`, in the user's home folder. If an entry has this project's folder path, leave the list alone. Otherwise look for an entry whose folder no longer holds a `QUEUE.md`, ask the user whether that entry is this project, and on a yes correct its path. If there is no such entry, or the user says no, ask what they call this project and add a bullet with that name and the project's full folder path in backticks, creating the file if it isn't there.
@@ -22,7 +22,9 @@ Never say or suggest that the queue or the spec is complete or that nothing was 
 
 ## What to look for
 
-`/lelebet:close` reads this list too.
+`/lelebet:close` and the rescan at each commit read this part too.
+
+A rescan goes back as far as the last rescan still in view, whether that was `/lelebet:rescan`, `/lelebet:close` or the rescan at a commit. Where none is in view, it goes back through the whole conversation that is.
 
 - Work that came up, isn't being done now, and isn't in the queue.
 - Items that are done (and committed, where the project uses git) but are still listed.

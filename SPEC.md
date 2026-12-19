@@ -124,7 +124,9 @@
 ## Rescan
 
 - Rescan is its own command and not only a step in close, because it is useful to run before /compact.
-- The rescan command, the rescan step in close and the rescan at a commit look for the same things, and differ only in how far back they look, because a rescan that looks for less misses what the others would catch, and the user can't tell which one ran short. The list of things to look for is written once, in the rescan skill, and close and the rescan at a commit read it from there, so the three can't drift apart.
+- The rescan command, the rescan step in close and the rescan at a commit look for the same things, because a rescan that looks for less misses what the others would catch, and the user can't tell which one ran short.
+- Each of the three looks back only as far as the last rescan of any of the three that is still in view, and over the whole conversation where there is none.
+- Close keeps its rescan step now that each commit has one, because it covers what was said since the last commit. The list of things to look for is written once, in the rescan skill, and close and the rescan at a commit read it from there, so the three can't drift apart.
 - A rescan also looks for a decision the user made or changed that the spec doesn't say yet, and for a reason the user gave that its decision's line doesn't carry, because both drop out of view at /compact just as unqueued work does.
 - A rescan takes only a reason the user said and only one that belongs to a decision, because an inferred reason is a guess and a wish for how the project should feel is not a decision.
 - Rescan moves an item above "Held" down to "Held" when its own words say it is waiting or shouldn't be done yet, because the top item is read as next and an item that can't be done there makes the order untrustworthy.
@@ -137,7 +139,7 @@
 - Close runs the rescan first, which covers the queue and the spec, then looks at what changed, creates the spec where there is none, updates the map and the project's CLAUDE.md, and makes the final queue moves, so a new session can start from the queue, spec and map alone.
 - Commits happen per change, so close names uncommitted work and leaves it for the user's yes.
 - Claude offers to commit each finished change and commits only on the user's yes, because the user might not have finished the thought and an early commit is an unnecessary one.
-- When the user says yes to a commit, Claude also looks back over the conversation since the last commit for the same things rescan looks for, and makes those queue and spec changes in the same turn, because a user may clear the session straight after a commit without running close, and the rescan is the one part of close that can't be done later.
+- When the user says yes to a commit, Claude also looks back over the conversation since the last rescan for the same things rescan looks for, and makes those queue and spec changes in the same turn, because a user may clear the session straight after a commit without running close, and the rescan is the one part of close that can't be done later.
 - A yes to a commit offer covers the commit only; where the project has a remote, close offers once to push the unpushed commits, so publishing is asked about once a session and not after every change.
 - Close fixes queue items that point at files since renamed or moved.
 - Close deletes, without a question, any file in `queue-attachments/` that no queue item points to where it can see the file's item was finished. Where it can't tell, it names the file and asks whether it needs an item or can be deleted, because the file may be a plan whose item was never written, and so the folder can't become a second list of upcoming work.
@@ -167,6 +169,7 @@
 - A no to that offer is recorded as a line in the project's `CLAUDE.md`, like every other one-time answer, so the offer doesn't come back.
 - When the question is asked again for collaboration or going public, a line saying the project is shared or public is recorded, so the question isn't asked again every session for the same reason.
 - Where the project has a remote, Claude checks at the start of a session, and before close offers a push, whether the remote holds changes this copy doesn't have, says in plain words how many, whose and what they touch, and brings them in only on the user's yes, so a user who knows nothing about pulling is never behind without knowing it.
+- Where the project has a remote, the start of a session also says, as a fact, how many commits haven't been pushed, because the push offer comes only from close, and a user who commits and clears without closing would otherwise not know that work is only on their computer.
 - Where incoming changes collide with the user's own, Claude settles what plainly fits together and asks about the rest in plain words, and never drops either side's work without the user's yes.
 - Claude creates or changes a GitHub issue only on the user's yes, because an issue is published to everyone on the project.
 - Whether `research/` is gitignored is the third part of that same question, with its own line; gitignoring is the recommended answer, because research can hold details not meant for publishing.

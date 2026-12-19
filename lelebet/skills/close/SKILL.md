@@ -10,7 +10,7 @@ Leave the project so a new session can start from the queue, spec and map alone.
 
 If the project has no `QUEUE.md`, or its `CLAUDE.md` holds neither `Lelebet: QUEUE.md` nor `Lelebet: this project does not use git` anywhere in it, it hasn't been fully set up for Lelebet. Say so, name what is missing, point the user to `/lelebet:adopt`, and stop.
 
-1. **Rescan.** Read the list under "What to look for" in `${CLAUDE_PLUGIN_ROOT}/skills/rescan/SKILL.md`. Only that list applies here. Then go back through the whole conversation you can still see and look for the six things on it.
+1. **Rescan.** Read "What to look for" in `${CLAUDE_PLUGIN_ROOT}/skills/rescan/SKILL.md`. Only that part applies here. Then go back through the conversation as far as it says and look for the six things it lists.
 
    Make the queue changes to `QUEUE.md`, inside the fixed shape, and the spec changes to `SPEC.md` as the rules say. If there is no `SPEC.md`, step 3 creates it.
 
