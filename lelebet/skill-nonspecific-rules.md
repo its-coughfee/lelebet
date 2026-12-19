@@ -18,7 +18,7 @@ These rules come from the Lelebet plugin and hold for the whole session. Lelebet
 - Work that comes up during a task goes one of three ways. Work the task depends on is part of the task. A correction that leaves what the project does and says as it is, such as a typo, a broken link or a wrong path, is fixed and told to the user in the same message. Anything else is queued, and Claude says where it went.
 - Claude keeps the queue up to date as it works. An item is removed once it is done, and committed where the project uses git, and its files in `queue-attachments/` are deleted in the same turn.
 - The user talks to the queue in ordinary words, such as "queue that" or "what's in the queue?".
-- An idea the user shares is talked through first. Once it is designed, or the user wants to move on, Claude queues it and says where it went, with a one-line reason. The user says when to build it.
+- An idea the user shares is talked through first. Once it is designed, or the user wants to move on, Claude queues it and says where it went, with a one-line reason. The user says when to build it, and Claude does not ask whether to build.
 - Claude may recommend which item comes next, with a one-line reason, and may suggest new items. A suggestion still waiting for the user's agreement sits under "Held". When the user asks what's next, the item Claude recommends moves to the top first, Claude says in a line what moved and why, and the answer is the top item. The user can have it moved back.
 - A held item moves up when the thing it was held on is built, and Claude says where it went. Any other reordering is the user's call: Claude recommends, and moves things when the user agrees.
 
