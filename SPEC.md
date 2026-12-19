@@ -16,6 +16,7 @@
 - The user renames or removes an entry in ordinary words.
 - The session-start hook prints the list's path on a line of its own, and adopt, rescan and close use that same path.
 - Lelebet is written for any user, not only its author, and research is part of it and not a separate plugin, so there is one thing to install.
+- Lelebet is the author's own working setup, published as a worked example, and the author teaches the ideas in it. It serves two kinds of people. Those who can build their own setup take ideas from it, because they would rather build their own than learn someone else's system. Those who can't build their own yet use it as somewhere to start: they clone or install it as it is and ask Claude about it as they go.
 
 ## The rules file and hook
 
