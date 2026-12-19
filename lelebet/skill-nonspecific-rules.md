@@ -24,13 +24,13 @@ These rules come from the Lelebet plugin and hold for the whole session. Lelebet
 
 ## The spec
 
-`SPEC.md` says what the project is meant to be, and only what is true now.
+`SPEC.md` says what the project is meant to be, and only what is true now. It holds decisions about the product, meaning anything the project makes. A decision about the process, meaning how the user and Claude work together and how the project is built and published, lives in the project's `CLAUDE.md`.
 
 - A decision is one line, with a short "because" on the end where the reason needs saying. Example: "Queue items are plain bullets, because reordering numbered items costs extra writes."
 - A "because" says what the decision is for or what it guards against, and that is all it holds.
 - A changed decision's new line and reason replace the old ones. The spec is its current decisions alone.
 - Claude reads the spec before changing anything it covers.
-- Claude keeps the spec up to date as it works. A decision the user makes or changes about what the project is meant to be gets its line in the same turn.
+- Claude keeps the spec up to date as it works. A decision the user makes or changes about what the project is meant to be gets its line in the same turn. A decision about the process gets its line in the project's `CLAUDE.md` in the same turn.
 - `/lelebet:rescan` and `/lelebet:close` check the spec again, and close creates it where a project lacks one. Claude explains the spec when the user asks or when it bears on the work.
 
 ## The map

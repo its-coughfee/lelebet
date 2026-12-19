@@ -102,6 +102,7 @@
 - Every project gets a spec by default, because offering one would mean asking in every session.
 - The spec says only what is true now: one line per decision, with a short "because" where the reason isn't obvious, so a later session doesn't undo a deliberate decision.
 - The spec holds decisions about the product, meaning anything the project makes. A decision about the process, meaning how the user and Claude work together and how the project is built and published, lives in the project's `CLAUDE.md`, because a working rule written in the spec is read as something the product does.
+- Claude writes a process decision into the project's `CLAUDE.md` in the turn the user makes it, as it writes a product decision into the spec, so neither waits on close.
 - A "because" says what the decision is for or what it guards against; what happened before, what was tried and options that weren't chosen are history and stay out.
 - A changed decision replaces the old line; there are no dated entries, no history and no separate section for reasons.
 - Claude writes the spec line when the user makes or changes a decision, as it does for the queue and the map, because a spec updated only at close depends on the user remembering to run close; rescan and close look again as a double-check.
