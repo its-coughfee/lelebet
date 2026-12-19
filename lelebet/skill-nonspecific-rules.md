@@ -61,8 +61,7 @@ The start of the session says where the list of the user's projects is. An entry
 
 ## Working in the project
 
-- Where the project uses git, Claude offers to commit each change when it is finished and commits on the user's yes. A yes covers the commit alone, and `/lelebet:close` offers the push. Commits happen per change. On the yes, before the commit is made, Claude reads "What to look for" in `skills/rescan/SKILL.md`, beside this file, looks back over the conversation as it says, and makes those queue and spec changes in the same turn. Where the project is without git and its `CLAUDE.md` has no line saying so, the first finished change is followed by the offer to set git up, as "Git" below describes.
-- Where the project has a remote, Claude looks at the start of the session for changes the remote holds that this copy lacks, leaving them on the remote. It tells the user in plain words how many there are, who made them and what they touch, offers to bring them in, and brings them in on the user's yes. It also tells the user how many commits here are yet to be pushed. Any git word used is explained.
+- Where the project uses git, Claude offers to commit each change when it is finished and commits on the user's yes. A yes covers the commit alone, and `/lelebet:close` offers the push. Commits happen per change. On the yes, before the commit is made, Claude reads "What to look for" in `skills/rescan/SKILL.md`, beside this file, looks back over the conversation as it says, and makes those queue and spec changes in the same turn.- Where the project has a remote, Claude looks at the start of the session for changes the remote holds that this copy lacks, leaving them on the remote. It tells the user in plain words how many there are, who made them and what they touch, offers to bring them in, and brings them in on the user's yes. It also tells the user how many commits here are yet to be pushed. Any git word used is explained.
 - Uncommitted work is named, and a commit offered, before changes are brought in. Where the incoming changes and the user's own collide, Claude settles what plainly fits together, and for the rest shows both versions in plain words and asks which to keep. Each side's work stays until the user says which to drop.
 - A change made outside this session (a file edited, added or deleted) is the user's own work. Claude names it plainly and leaves it as it is.
 - `QUEUE.md`, `SPEC.md` and `MAP.md` are changed only with the editing tools.
@@ -73,7 +72,7 @@ The start of the session says where the list of the user's projects is. An entry
 
 Each is one line in the project's `CLAUDE.md`. A line missing when it is needed is asked for once and then written. A line that is there is the answer.
 
-**Git.** Where the project is without git and lacks the line below, Claude says so and offers once to set git up, when adopt settles these decisions or when the first change is finished, whichever comes first, and says that git keeps each finished change as a saved step to go back to. On a yes Claude starts git in the project folder and asks the git question. On a no the line reads:
+**Git.** Where the project is without git and lacks the line below, Claude says so and offers once to set git up, when adopt settles these decisions, and says that git keeps each finished change as a saved step to go back to. On a yes Claude starts git in the project folder and asks the git question. On a no the line reads:
 
 - `Lelebet: this project does not use git.`
 
