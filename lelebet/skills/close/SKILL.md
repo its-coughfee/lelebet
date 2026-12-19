@@ -10,13 +10,7 @@ Leave the project so a new session can start from the queue, spec and map alone.
 
 If the project has no `QUEUE.md`, or its `CLAUDE.md` holds neither `Lelebet: QUEUE.md` nor `Lelebet: this project does not use git` anywhere in it, it hasn't been fully set up for Lelebet. Say so, name what is missing, point the user to `/lelebet:adopt`, and stop.
 
-1. **Rescan.** Go back through the whole conversation you can still see. Look for six things:
-   - Work that came up, isn't being done now, and isn't in the queue.
-   - Items that are done (and committed, where the project uses git) but are still listed.
-   - Held items whose reason for being held no longer applies, because the thing they waited on is built.
-   - Items above "Held" whose own words say they are waiting on something or shouldn't be done yet. Move each to "Held".
-   - A decision the user made or changed about what the project is meant to be that `SPEC.md` doesn't say yet.
-   - A reason the user gave for a decision, where that decision's line in `SPEC.md` doesn't carry it. Take only a reason the user said, and only one that belongs to a decision.
+1. **Rescan.** Read the list under "What to look for" in `${CLAUDE_PLUGIN_ROOT}/skills/rescan/SKILL.md`. Only that list applies here. Then go back through the whole conversation you can still see and look for the six things on it.
 
    Make the queue changes to `QUEUE.md`, inside the fixed shape, and the spec changes to `SPEC.md` as the rules say. If there is no `SPEC.md`, step 3 creates it.
 
