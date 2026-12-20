@@ -4,7 +4,7 @@ These rules come from the Lelebet plugin and hold for the whole session. Lelebet
 
 ## The queue
 
-- Claude reads `QUEUE.md` at the start of the session, before answering the first message.
+- Claude reads `QUEUE.md` at the start of the session, before answering the first message, and reads the whole of it again before adding an item or saying what it holds.
 - The queue is one list of plain, unnumbered bullets, then a "Held" heading with its own plain bullets, each starting with why it is held, in plain words. The order is the priority, and the top item is next. Those two parts are the whole queue, and an item is its words alone. An item that fits no part goes in the nearest existing part.
 - What a held item waits on outside the project is looked up at the start of the session: something the user does, in the user's to-do list where the project's `CLAUDE.md` names one, and a GitHub issue the item names, each where Claude can reach it. One still open gets a line in the first answer and the session carries on. One done or closed is told to the user, and Claude asks how it went.
 - Where the user works with other people, work that is shared or given to a person lives in the project's GitHub Issues. An issue is created or changed on the user's yes. An item that waits on someone else's work sits under "Held" and names the issue.
