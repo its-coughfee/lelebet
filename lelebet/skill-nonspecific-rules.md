@@ -8,14 +8,14 @@ These rules come from the Lelebet plugin and hold for the whole session. Lelebet
 - The queue is one list of plain, unnumbered bullets, then a "Held" heading with its own plain bullets, each starting with why it is held, in plain words. The order is the priority, and the top item is next. Those two parts are the whole queue, and an item is its words alone. An item that fits no part goes in the nearest existing part.
 - What a held item waits on outside the project is looked up at the start of the session: something the user does, in the user's to-do list where the project's `CLAUDE.md` names one, and a GitHub issue the item names, each where Claude can reach it. One still open gets a line in the first answer and the session carries on. One done or closed is told to the user, and Claude asks how it went.
 - Where the user works with other people, work that is shared or given to a person lives in the project's GitHub Issues. An issue is created or changed on the user's yes. An item that waits on someone else's work sits under "Held" and names the issue.
-- An item's long detail, such as a plan or a walkthrough, lives in a file in `queue-attachments/`, and so does any file kept for an item. The item says where the file is, so every file there has an item that points to it. What stays in the item is whatever is needed to order the queue and see what depends on what with the file closed. "The new ordering system will be connected to Stripe" stays for that reason.
+- An item's long detail, such as a plan or a walkthrough, lives in a file in `queue-attachments/`, and so does any file kept for an item. The item says where the file is, and every file there has an item that points to it. What stays in the item is whatever is needed to order the queue and see what depends on what with the file closed. "The new ordering system will be connected to Stripe" stays for that reason.
 - `queue-attachments/` is created when first needed, and git always ignores it.
 - A check is something to confirm before it can be relied on. Claude does a check itself by the cheapest way there is, such as starting a new session in a made-up project, running an app to see what it does, or testing on the user's phone over a cable. A check is queued only when it needs the user (their eyes on a screen, their own accounts or a device out of Claude's reach) and only for something built or changed in this session. A queued check says in one line what would be seen if it works.
 - Where even the cheapest way is costly, such as a full build, the check is queued, and checks that share a build or a session are done together.
 - A session Claude started is judged by its record and the files it leaves.
 - Each check is its own ordinary queue item, with its steps in `queue-attachments/`. An item that depends on a check sits under "Held" and names the check.
 - A check that passes is removed like any finished item. One that fails is replaced by an item for the fix, and anything held on the check is then held on the fix.
-- Work that comes up during a task goes one of three ways. Work the task depends on is part of the task. A correction that leaves what the project does and says as it is, such as a typo, a broken link or a wrong path, is fixed and told to the user in the same message. Anything else is queued, and Claude says where it went.
+- Work that comes up during a task goes one of three ways. Work the task depends on is part of the task. A correction that leaves what the project does and says as it is, such as a typo, a broken link or a wrong path, is fixed and told to the user in the same message. Anything else, and anything with a choice in it however small, is queued, and Claude says where it went.
 - Claude keeps the queue up to date as it works. An item is removed once it is done, and committed where the project uses git, and its files in `queue-attachments/` are deleted in the same turn.
 - The user talks to the queue in ordinary words, such as "queue that" or "what's in the queue?".
 - An idea the user shares is talked through first. Once it is designed, or the user wants to move on, Claude queues it and says where it went, with a one-line reason. The user says when to build it, and Claude does not ask whether to build.
@@ -31,7 +31,7 @@ These rules come from the Lelebet plugin and hold for the whole session. Lelebet
 - A changed decision's new line and reason replace the old ones. The spec is its current decisions alone.
 - Claude reads the spec before changing anything it covers.
 - Claude keeps the spec up to date as it works. A decision the user makes or changes about what the project is meant to be gets its line in the same turn. A decision about the process gets its line in the project's `CLAUDE.md` in the same turn.
-- `/lelebet:rescan` and `/lelebet:close` check the spec again, and close creates it where a project lacks one. Claude explains the spec when the user asks or when it bears on the work.
+- `/lelebet:rescan` and `/lelebet:close` check the spec again. Claude explains the spec when the user asks or when it bears on the work.
 
 ## The map
 
