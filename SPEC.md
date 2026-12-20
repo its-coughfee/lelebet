@@ -15,7 +15,8 @@
 - When Claude follows an entry and finds no `QUEUE.md` there, it tells the user and asks where the project went.
 - The user renames or removes an entry in ordinary words.
 - The session-start hook prints the list's path on a line of its own, and adopt, rescan and close use that same path.
-- Lelebet is written for any user, not only its author, and research is part of it and not a separate plugin, so there is one thing to install.
+- Lelebet is built around its author's own tools and names Taskflow, the author's to-do app, outright, because a rule for writing to a to-do list it can't name can't say what to write or where. Its files still speak of "the user".
+- Research is part of Lelebet and not a separate plugin, so there is one thing to install.
 - Lelebet is the author's own working setup, published as a worked example, and the author teaches the ideas in it. It serves two kinds of people. Those who can build their own setup take ideas from it, because they would rather build their own than learn someone else's system. Those who can't build their own yet use it as somewhere to start: they clone or install it as it is and ask Claude about it as they go.
 
 ## The rules file and hook
@@ -63,6 +64,9 @@
 - An item that depends on a check sits under "Held" and names the check it waits on.
 - At the start of a session Claude looks up each held item that waits on something the user does outside the project in the user's to-do list, because no session can see that such a thing happened and the item otherwise sits until the user remembers it. Where it is not done Claude says so in its first answer and asks nothing, so the user hears it is still on their list and is not nagged each session; where it is done Claude says so and asks how it went. With no list named, or one Claude can't reach, the item is left alone.
 - Where the user's to-do list is, is one line in the project's `CLAUDE.md`, asked the first time an item is held on something the user does outside the project and not by adopt, because most projects never hold such an item.
+- The queue stays a file in each project and Taskflow holds only what needs the user, because the queue is read at the start of every session and changed with the editing tools, while the user plans their day in Taskflow, which no queue file reaches.
+- A queued check and an item held on something the user does each get a Taskflow task in the turn they are queued, filed under the Taskflow project whose name matches the project's entry in the project list, so the user sees in one place what every project is waiting on them for.
+- A task for the user that needs none of the project's context goes to Taskflow alone and never enters the queue, and Claude says where it put it, because such a task can be done without a session in the project.
 - Claude does a check itself wherever it can, and queues one only when it needs the user (their eyes on a screen, their own accounts or a device Claude can't reach), because a check that waits on the user for no reason is work handed back to them. A queued check says in one line what would be seen if it works.
 - The rule names three ways of doing a check, starting a new session in a made-up project, running an app and testing on the user's phone over a cable, because Claude otherwise reads "needs a new session" as "needs the user" and queues it. They name things to do and not tools, so the rule holds wherever Claude runs.
 - Claude looks for the cheapest way of doing a check, because permission to check for itself is otherwise taken as permission to use the first way that comes to mind, however costly.
