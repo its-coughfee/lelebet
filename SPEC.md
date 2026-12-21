@@ -58,6 +58,7 @@
 - A held item starts with why it is held, in plain words; that reason is the only free-form part of the queue.
 - An item that doesn't fit goes in the nearest existing part, because adding a part to make it fit is how queues grow.
 - An item's long detail, such as a plan or a walkthrough, and any file kept for an item live in `queue-attachments/`, and the item says where the file is, so the queue stays short enough to take in at one read.
+- When an item is held, Claude offers to write a plan for it in `queue-attachments/`, which the item then points to.
 - What stays in a queue item is given as a purpose and not as a list of contents: whatever Claude needs to order the queue and see what depends on what without opening the file. A list of contents has no clear edge, so the item would grow back.
 - A check, meaning something to confirm before it can be relied on, is an ordinary queue item and not a file or a part of its own, because a new idea that depends on a check is only seen against it if the check is in the queue Claude reads every session.
 - Each check is its own item, and its steps go in `queue-attachments/` under the same test as any other item's detail, so checks don't collect into one item that grows.
